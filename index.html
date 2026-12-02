@@ -1,0 +1,3328 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UstaTop — Malakali Ustalar va Xizmatlar Platformasi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        emeraldAccent: '#10B981',
+                        amberAccent: '#F59E0B',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            font-size: 16px;
+        }
+
+        body {
+            background-color: #0D1117;
+            color: #F0F6FC;
+            font-size: 16px;
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        .hero-title {
+            font-size: clamp(1.85rem, 3.3vw, 2.65rem);
+            line-height: 1.18;
+        }
+
+        .section-title {
+            font-size: clamp(1.45rem, 2.4vw, 2rem);
+            line-height: 1.24;
+        }
+
+        .card-photo {
+            height: 192px;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .glass-card:hover .card-photo {
+            transform: scale(1.03);
+        }
+
+        .hero-photo {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .glass-card:hover .hero-photo {
+            transform: scale(1.025);
+        }
+
+        .modal-photo {
+            height: 205px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        /* High-comfort dark mode cards & frosted navigation */
+        .glass-card {
+            background: #161B22;
+            border: 1px solid #30363D;
+            box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(16, 185, 129, 0.45);
+            box-shadow: 0 16px 36px -12px rgba(16, 185, 129, 0.14);
+        }
+
+        .glass-nav {
+            background: rgba(13, 17, 23, 0.94);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid #30363D;
+        }
+
+        /* Smooth unhurried page transition */
+        .page-view {
+            display: none;
+            animation: pageFadeIn 0.32s ease forwards;
+        }
+
+        .page-view.active {
+            display: block;
+        }
+
+        @keyframes pageFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Calm dark mode ambient washes */
+        .ambient-glow-emerald {
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, rgba(13, 17, 23, 0) 70%);
+        }
+
+        .ambient-glow-amber {
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.09) 0%, rgba(13, 17, 23, 0) 70%);
+        }
+
+        /* Modals */
+        .modal-backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.24s ease;
+        }
+
+        .modal-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-box {
+            transform: scale(0.97) translateY(8px);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .modal-backdrop.open .modal-box {
+            transform: scale(1) translateY(0);
+        }
+
+        /* Floating AI Drawer */
+        #ai-drawer-panel {
+            opacity: 0;
+            transform: translateY(14px) scale(0.98);
+            pointer-events: none;
+            transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #ai-drawer-panel.open {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        /* AI Typing Bounce */
+        .typing-dot {
+            animation: typingBounce 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typingBounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
+        /* Hide scrollbars on horizontal chip strips */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+
+/* USTATOP PREMIUM AUTH */
+
+.auth-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(3, 7, 12, .94);
+    backdrop-filter: blur(18px);
+    overflow: hidden;
+}
+
+.auth-overlay.show {
+    display: flex;
+    animation: authFade .5s ease;
+}
+
+.auth-glow {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: #a3e635;
+    opacity: .12;
+    filter: blur(130px);
+    animation: authFloat 7s infinite alternate;
+}
+
+.auth-box {
+    width: min(420px, 92%);
+    position: relative;
+    padding: 42px 35px;
+    border-radius: 25px;
+    border: 1px solid #ffffff1c;
+    background: linear-gradient(145deg, #151e2b, #080e18);
+    box-shadow: 0 30px 100px #0009;
+    animation: authEnter .7s cubic-bezier(.2,.8,.2,1);
+}
+
+.auth-close {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    background: #ffffff10;
+    color: white;
+    border: 1px solid #ffffff15;
+    border-radius: 10px;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.auth-close:hover {
+    background: #ef4444;
+    transform: rotate(90deg);
+}
+
+.auth-logo {
+    text-align: center;
+    font-size: 27px;
+    font-weight: 900;
+    color: white;
+}
+
+.auth-logo span {
+    color: #a3e635;
+}
+
+.auth-label {
+    color: #a3e635;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-top: 22px;
+}
+
+.auth-box h2 {
+    color: white;
+    text-align: center;
+    margin-top: 12px;
+    font-size: 27px;
+}
+
+.auth-box > p {
+    color: #8995a8;
+    text-align: center;
+    font-size: 12px;
+    margin: 10px 0 28px;
+}
+
+.auth-box input:not([type="checkbox"]) {
+    width: 100%;
+    height: 53px;
+    padding: 0 16px;
+    border-radius: 12px;
+    border: 1px solid #ffffff19;
+    background: #080e18;
+    color: white;
+    outline: none;
+    margin-bottom: 15px;
+    transition: .3s;
+    font-size: 13px;
+}
+
+.auth-box input:focus {
+    border-color: #a3e635;
+    box-shadow: 0 0 0 4px #a3e63515;
+}
+
+.auth-box input::placeholder {
+    color: #697589;
+}
+
+.auth-password {
+    position: relative;
+}
+
+.auth-password input {
+    padding-right: 55px !important;
+}
+
+.auth-password button {
+    position: absolute;
+    right: 13px;
+    top: 14px;
+    border: 0;
+    background: none;
+    color: #a3e635;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.auth-submit {
+    width: 100%;
+    height: 54px;
+    border: none;
+    border-radius: 12px;
+    background: #a3e635;
+    color: #10180b;
+    font-weight: 900;
+    cursor: pointer;
+    font-size: 13px;
+    transition: .3s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.auth-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px #a3e63535;
+}
+
+.auth-submit span {
+    font-size: 20px;
+    transition: .3s;
+}
+
+.auth-submit:hover span {
+    transform: translateX(5px);
+}
+
+.auth-bottom {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 25px;
+    font-size: 11px;
+    color: #8995a8;
+    flex-wrap: wrap;
+}
+
+.auth-bottom button {
+    border: 0;
+    background: none;
+    color: #a3e635;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+#authMessage {
+    color: #a3e635;
+    text-align: center;
+    font-size: 11px;
+    margin-top: 13px;
+}
+
+#authMessage.error {
+    color: #fb7185;
+}
+
+.register-only {
+    display: none;
+}
+
+.auth-box.register-mode .register-only {
+    display: block;
+}
+
+@keyframes authFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes authEnter {
+    from { opacity: 0; transform: translateY(40px) scale(.94); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes authFloat {
+    to { transform: translate(100px, 50px) scale(1.2); }
+}
+
+@media(max-width:480px) {
+    .auth-box {
+        padding: 38px 22px;
+    }
+}
+
+
+/* PREMIUM AUTH ANIMATION */
+
+.premium-auth {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+    background: rgba(5, 10, 16, .94);
+    backdrop-filter: blur(18px);
+}
+
+.premium-auth.active {
+    display: flex;
+    animation: premiumFade .4s ease;
+}
+
+.auth-particles {
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    background: #10b981;
+    filter: blur(150px);
+    opacity: .16;
+    animation: premiumFloat 7s infinite alternate;
+    pointer-events: none;
+}
+
+.premium-auth-card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 440px;
+    padding: 42px;
+    border: 1px solid rgba(52,211,153,.22);
+    border-radius: 25px;
+    background: linear-gradient(145deg,#18242b,#0d131c);
+    box-shadow: 0 30px 100px #0009,0 0 50px #10b9810b;
+    animation: premiumEnter .65s cubic-bezier(.2,.8,.2,1);
+}
+
+.premium-close {
+    position: absolute;
+    top: 17px;
+    right: 17px;
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    color: #fff;
+    background: #ffffff10;
+    border: 1px solid #ffffff15;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.premium-close:hover {
+    background: #ef4444;
+    transform: rotate(90deg);
+}
+
+.premium-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    color: white;
+    font-size: 29px;
+    font-weight: 900;
+}
+
+.premium-brand span {
+    color: #34d399;
+}
+
+.brand-symbol {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #10b981;
+    color: #07130f;
+}
+
+.brand-symbol svg {
+    width: 21px;
+}
+
+.auth-badge {
+    width: fit-content;
+    margin: 28px auto 15px;
+    color: #34d399;
+    background: #10b98115;
+    border: 1px solid #10b98135;
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.premium-auth-card h2 {
+    color: white;
+    text-align: center;
+    font-size: 29px;
+    font-weight: 900;
+    margin-bottom: 10px;
+}
+
+.premium-auth-card > p {
+    color: #94a3b8;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 27px;
+}
+
+.premium-field {
+    margin-bottom: 18px;
+}
+
+.premium-field label {
+    display: block;
+    color: #d1d5db;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.premium-field input {
+    width: 100%;
+    height: 52px;
+    border: 1px solid #ffffff18;
+    border-radius: 11px;
+    padding: 0 15px;
+    color: white;
+    background: #080f17;
+    outline: none;
+    transition: .3s;
+}
+
+.premium-field input:focus {
+    border-color: #34d399;
+    box-shadow: 0 0 0 4px #10b98118;
+}
+
+.premium-field input::placeholder {
+    color: #64748b;
+}
+
+.premium-password {
+    position: relative;
+}
+
+.premium-password input {
+    padding-right: 50px;
+}
+
+.premium-password button {
+    position: absolute;
+    right: 15px;
+    top: 16px;
+    border: none;
+    color: #34d399;
+    background: none;
+    cursor: pointer;
+}
+
+.premium-submit {
+    width: 100%;
+    height: 54px;
+    margin-top: 9px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(110deg,#34d399,#a3e635);
+    color: #07130f;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    transition: .3s;
+}
+
+.premium-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px #10b98140;
+}
+
+.premium-submit span:last-child {
+    font-size: 21px;
+    transition: .3s;
+}
+
+.premium-submit:hover span:last-child {
+    transform: translateX(6px);
+}
+
+.premium-switch {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.premium-switch button {
+    color: #34d399;
+    background: none;
+    border: none;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.premium-secure {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    color: #64748b;
+    font-size: 10px;
+    margin-top: 28px;
+}
+
+.premium-secure svg {
+    width: 15px;
+    color: #34d399;
+}
+
+#premiumMessage {
+    color: #34d399;
+    text-align: center;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+#premiumMessage.error {
+    color: #fb7185;
+}
+
+#premiumNameField {
+    display: none;
+}
+
+.premium-auth.register-mode #premiumNameField {
+    display: block;
+}
+
+@keyframes premiumFade {
+    from {opacity:0}
+    to {opacity:1}
+}
+
+@keyframes premiumEnter {
+    from {opacity:0;transform:translateY(40px) scale(.94)}
+    to {opacity:1;transform:translateY(0) scale(1)}
+}
+
+@keyframes premiumFloat {
+    to {transform:translate(100px,-70px) scale(1.2)}
+}
+
+@media(max-width:480px) {
+    .premium-auth-card {
+        padding: 35px 22px;
+    }
+
+    .premium-auth-card h2 {
+        font-size: 25px;
+    }
+}
+
+
+    </style>
+</head>
+
+
+
+<body class="min-h-screen flex flex-col bg-[#0D1117] text-[#F0F6FC] selection:bg-emerald-500/25 selection:text-emerald-200">
+
+    
+    
+
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="w-[560px] h-[560px] rounded-full ambient-glow-emerald absolute -top-36 -left-24"></div>
+        <div class="w-[520px] h-[520px] rounded-full ambient-glow-amber absolute top-1/3 -right-28"></div>
+    </div>
+
+    <header class="glass-nav sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      
+            <button type="button" onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left group shrink-0 whitespace-nowrap">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center text-[#0D1117] shadow-sm group-hover:scale-105 transition-transform shrink-0">
+                    <i data-lucide="wrench" class="w-4 h-4 stroke-[2.4]"></i>
+                </div>
+                <span class="font-display text-lg sm:text-xl font-extrabold tracking-tight text-[#F0F6FC] whitespace-nowrap">
+                    Usta<span class="text-emerald-400">Top</span>
+                </span>
+            </button>
+
+        
+            <nav aria-label="Asosiy menyu" class="hidden md:flex items-center gap-1 shrink-0">
+                <button type="button" onclick="navigateTo('home')" data-nav="home" class="nav-link px-3 py-1.5 rounded-xl text-[15px] font-medium text-[#9BA3B0] hover:text-[#F0F6FC] hover:bg-[#1F2630] transition-colors whitespace-nowrap shrink-0">
+                    Asosiy
+                </button>
+                <button type="button" onclick="navigateTo('xizmatlar')" data-nav="xizmatlar" class="nav-link px-3 py-1.5 rounded-xl text-[15px] font-medium text-[#9BA3B0] hover:text-[#F0F6FC] hover:bg-[#1F2630] transition-colors whitespace-nowrap shrink-0">
+                    Xizmatlar
+                </button>
+                <button type="button" onclick="navigateTo('ustalar')" data-nav="ustalar" class="nav-link px-3 py-1.5 rounded-xl text-[15px] font-medium text-[#9BA3B0] hover:text-[#F0F6FC] hover:bg-[#1F2630] transition-colors whitespace-nowrap shrink-0">
+                    Ustalar
+                </button>
+                <button type="button" onclick="navigateTo('chegirmalar')" data-nav="chegirmalar" class="nav-link px-3 py-1.5 rounded-xl text-[15px] font-semibold text-amber-400 hover:text-amber-300 hover:bg-amber-400/10 transition-colors whitespace-nowrap shrink-0 flex items-center gap-1">
+                    <i data-lucide="percent" class="w-3.5 h-3.5 shrink-0"></i>
+                    <span>Chegirmalar</span>
+                </button>
+                <button type="button" onclick="navigateTo('aloqa')" data-nav="aloqa" class="nav-link px-3 py-1.5 rounded-xl text-[15px] font-medium text-[#9BA3B0] hover:text-[#F0F6FC] hover:bg-[#1F2630] transition-colors whitespace-nowrap shrink-0">
+                    Aloqa
+                </button>
+            </nav>
+
+           
+            <div class="hidden md:flex items-center gap-2 shrink-0">
+                <button type="button" onclick="navigateTo('login')" data-nav="login" class="nav-link px-3 py-1.5 rounded-xl text-[15px] font-medium text-[#F0F6FC] hover:bg-[#1F2630] transition-colors whitespace-nowrap shrink-0">
+                    Kirish
+                </button>
+                <button type="button" onclick="navigateTo('register')" data-nav="register" class="px-3.5 py-2 rounded-xl text-[14.5px] font-bold bg-emerald-500 hover:bg-emerald-400 text-[#0D1117] shadow-sm transition-all active:scale-95 whitespace-nowrap shrink-0">
+                    Ro'yxatdan o'tish
+                </button>
+            </div>
+
+            
+            <button type="button" id="mobile-menu-toggle-btn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl bg-[#161B22] border border-[#30363D] hover:bg-[#1F2630] text-[#F0F6FC] transition-colors shrink-0" aria-label="Menyu" aria-expanded="false">
+                <i data-lucide="menu" id="mobile-menu-icon" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+     
+        <div id="mobile-menu" class="hidden md:hidden border-t border-[#30363D] bg-[#161B22] px-4 py-3.5 space-y-1">
+            <button type="button" onclick="navigateTo('home'); closeMobileMenu()" class="w-full text-left px-3.5 py-2.5 rounded-xl text-[15px] font-semibold text-[#F0F6FC] hover:bg-[#1F2630] whitespace-nowrap">Asosiy</button>
+            <button type="button" onclick="navigateTo('xizmatlar'); closeMobileMenu()" class="w-full text-left px-3.5 py-2.5 rounded-xl text-[15px] font-semibold text-[#F0F6FC] hover:bg-[#1F2630] whitespace-nowrap">Xizmatlar</button>
+            <button type="button" onclick="navigateTo('ustalar'); closeMobileMenu()" class="w-full text-left px-3.5 py-2.5 rounded-xl text-[15px] font-semibold text-[#F0F6FC] hover:bg-[#1F2630] whitespace-nowrap">Ustalar</button>
+            <button type="button" onclick="navigateTo('chegirmalar'); closeMobileMenu()" class="w-full text-left px-3.5 py-2.5 rounded-xl text-[15px] font-semibold text-amber-400 hover:bg-amber-400/10 flex items-center gap-2 whitespace-nowrap">
+                <i data-lucide="percent" class="w-4 h-4 shrink-0"></i>
+                <span>Chegirmalar</span>
+            </button>
+            <button type="button" onclick="navigateTo('aloqa'); closeMobileMenu()" class="w-full text-left px-3.5 py-2.5 rounded-xl text-[15px] font-semibold text-[#F0F6FC] hover:bg-[#1F2630] whitespace-nowrap">Aloqa</button>
+            <div class="pt-2.5 mt-1.5 border-t border-[#30363D] grid grid-cols-2 gap-2">
+                <button type="button" onclick="navigateTo('login'); closeMobileMenu()" class="py-2 rounded-xl bg-[#1F2630] border border-[#30363D] text-[#F0F6FC] text-sm font-bold text-center whitespace-nowrap">Kirish</button>
+                <button type="button" onclick="navigateTo('register'); closeMobileMenu()" class="py-2 rounded-xl bg-emerald-500 text-[#0D1117] text-sm font-bold text-center whitespace-nowrap">Ro'yxatdan o'tish</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 relative z-10">
+
+        <section id="view-home" class="page-view active">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 lg:pt-11 lg:pb-20 space-y-16">
+                <!-- Hero & Search -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                            Toshkent shahrining 8 ta tumanida • Tekshirilgan ustalar
+                        </div>
+
+                        <h1 class="hero-title font-display font-extrabold tracking-tight text-[#F0F6FC]">
+                            Uyingizda tartib va fayz bo‘lsin — <span class="text-emerald-400">ishonchli ustani</span> tez va oson toping
+                        </h1>
+
+                        <p class="text-[#9BA3B0] text-[16px] max-w-2xl">
+                            Santexnik, elektrik, konditsioner ustasi, mebel yig‘uvchi, kafelchi, malyar va maishiy texnika mutaxassislari. Shaffof narx, aniq kelish vaqti va rasmiy kafolat bilan xizmat ko‘rsatamiz.
+                        </p>
+
+
+                        <div class="glass-card rounded-2xl p-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                                <div class="sm:col-span-5 relative">
+                                    <i data-lucide="search" class="w-4 h-4 text-[#9BA3B0] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                                    <input type="text" id="home-search-input" onkeydown="handleHomeSearchKeydown(event)" placeholder="Kasb, muammo yoki usta ismi..." class="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-[#0D1117] border border-[#30363D] text-[15px] text-[#F0F6FC] placeholder-[#9BA3B0]/70 focus:outline-none focus:border-emerald-500">
+                                </div>
+                                <div class="sm:col-span-4 relative">
+                                    <i data-lucide="map-pin" class="w-4 h-4 text-emerald-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                                    <select id="home-district-select" class="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-[#0D1117] border border-[#30363D] text-[15px] text-[#F0F6FC] focus:outline-none focus:border-emerald-500">
+                                        <option value="">Barcha tumanlar</option>
+                                        <option value="Chilonzor">Chilonzor</option>
+                                        <option value="Yunusobod">Yunusobod</option>
+                                        <option value="Mirzo Ulug'bek">Mirzo Ulug'bek</option>
+                                        <option value="Yakkasaroy">Yakkasaroy</option>
+                                        <option value="Shayxontohur">Shayxontohur</option>
+                                        <option value="Sergeli">Sergeli</option>
+                                        <option value="Olmazor">Olmazor</option>
+                                        <option value="Yashnobod">Yashnobod</option>
+                                    </select>
+                                </div>
+                                <button type="button" onclick="executeHomeSearch()" class="sm:col-span-3 py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#0D1117] font-bold text-[15px] shadow-sm transition-all active:scale-95 flex items-center justify-center gap-2 whitespace-nowrap">
+                                    <span>Usta topish</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4 shrink-0"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Live Stats Row -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1">
+                            <div class="bg-[#161B22] border border-[#30363D] rounded-2xl p-4">
+                                <p class="font-display text-2xl font-extrabold text-[#F0F6FC]">1 240<span class="text-emerald-400">+</span></p>
+                                <p class="text-sm text-[#9BA3B0] mt-0.5">Ko‘rikdan o‘tgan ustalar</p>
+                            </div>
+                            <div class="bg-[#161B22] border border-[#30363D] rounded-2xl p-4">
+                                <p class="font-display text-2xl font-extrabold text-[#F0F6FC]">18 500<span class="text-emerald-400">+</span></p>
+                                <p class="text-sm text-[#9BA3B0] mt-0.5">Yakunlangan buyurtmalar</p>
+                            </div>
+                            <div class="bg-[#161B22] border border-[#30363D] rounded-2xl p-4">
+                                <p class="font-display text-2xl font-extrabold text-amber-400 flex items-center gap-1.5">4.9 <i data-lucide="star" class="w-5 h-5 fill-amber-400 text-amber-400"></i></p>
+                                <p class="text-sm text-[#9BA3B0] mt-0.5">O‘rtacha mijoz bahosi</p>
+                            </div>
+                        </div>
+
+                        <!-- Section Shortcuts -->
+                        <div class="flex flex-wrap items-center gap-3 pt-1">
+                            <button type="button" onclick="navigateTo('xizmatlar')" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#0D1117] text-[15px] font-bold flex items-center gap-2 transition-all whitespace-nowrap">
+                                <i data-lucide="layers" class="w-4 h-4 shrink-0"></i>
+                                <span>Barcha xizmatlar (10)</span>
+                            </button>
+                            <button type="button" onclick="navigateTo('chegirmalar')" class="px-4 py-2.5 rounded-xl bg-[#1F2630] hover:bg-amber-400/15 border border-amber-400/35 text-amber-300 text-[15px] font-semibold flex items-center gap-2 transition-all whitespace-nowrap">
+                                <i data-lucide="ticket" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                                <span>Promokodlar (6 ta)</span>
+                            </button>
+                            <button type="button" onclick="openAIDrawer()" class="px-4 py-2.5 rounded-xl bg-[#161B22] hover:bg-[#1F2630] border border-[#30363D] text-emerald-300 text-[15px] font-semibold flex items-center gap-2 transition-all whitespace-nowrap">
+                                <i data-lucide="sparkles" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                                <span>Gemini AI Yordamchi</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Hero Visual Card -->
+                    <div class="lg:col-span-5">
+                        <div class="glass-card rounded-3xl p-4 relative overflow-hidden">
+                            <div class="relative rounded-2xl overflow-hidden bg-[#1F2630]">
+                                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80"
+                                     alt="Yorug' va shinam uy interyeri"
+                                     data-fallback="https://placehold.co/800x500/161B22/10B981?text=UstaTop+Shinam+Uy"
+                                     onerror="handleImageFallback(this)"
+                                     class="hero-photo">
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#0D1117] via-[#0D1117]/40 to-transparent"></div>
+                                <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
+                                    <div>
+                                        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold">Rasmiy kafolat</span>
+                                        <h2 class="font-display text-lg font-bold text-[#F0F6FC] mt-1.5">Ozoda va aniq ish jarayoni</h2>
+                                        <p class="text-sm text-[#9BA3B0]">Usta kelishidan oldin narx va vaqt kelishiladi</p>
+                                    </div>
+                                    <button type="button" onclick="navigateTo('ustalar')" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#0D1117] font-bold text-sm shrink-0 transition-colors whitespace-nowrap">
+                                        Ustalar
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3.5">
+                                <div class="bg-[#1F2630] rounded-2xl p-3.5 border border-[#30363D] flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+                                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-bold text-[#F0F6FC]">2 yilgacha kafolat</p>
+                                        <p class="text-xs text-[#9BA3B0]">Sifat nazorati ostida</p>
+                                    </div>
+                                </div>
+                                <div class="bg-[#1F2630] rounded-2xl p-3.5 border border-[#30363D] flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-amber-400/15 text-amber-400 flex items-center justify-center shrink-0">
+                                        <i data-lucide="badge-percent" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-bold text-[#F0F6FC]">30% gacha chegirma</p>
+                                        <p class="text-xs text-[#9BA3B0]">USTA20, QISH15, VIP30</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Featured Categories Strip -->
+                <div class="space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                        <div>
+                            <span class="text-emerald-400 text-xs font-bold uppercase tracking-wider">Mashhur yo‘nalishlar</span>
+                            <h2 class="section-title font-display font-extrabold text-[#F0F6FC] mt-0.5">Asosiy xizmat kategoriyalari</h2>
+                        </div>
+                        <button type="button" onclick="navigateTo('xizmatlar')" class="text-sm font-semibold text-emerald-400 hover:text-emerald-300 flex items-center gap-1 whitespace-nowrap">
+                            <span>Barcha 10 ta xizmatni ko‘rish</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div id="home-featured-categories" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+                </div>
+
+                <!-- Popular Masters Preview Strip -->
+                <div class="space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                        <div>
+                            <span class="text-amber-400 text-xs font-bold uppercase tracking-wider">Yuqori reytingli mutaxassislar</span>
+                            <h2 class="section-title font-display font-extrabold text-[#F0F6FC] mt-0.5">Tavsiya etiladigan ustalar</h2>
+                        </div>
+                        <button type="button" onclick="navigateTo('ustalar')" class="text-sm font-semibold text-amber-400 hover:text-amber-300 flex items-center gap-1 whitespace-nowrap">
+                            <span>Barcha 12 nafar ustani ko‘rish</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div id="home-popular-masters" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+                </div>
+
+                <!-- 4-Step How It Works -->
+                <div class="space-y-5 pt-4 border-t border-[#30363D]">
+                    <div>
+                        <span class="text-emerald-400 text-xs font-bold uppercase tracking-wider">Oddiy jarayon</span>
+                        <h2 class="section-title font-display font-extrabold text-[#F0F6FC] mt-0.5">UstaTop qanday ishlaydi? (4 qadam)</h2>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="glass-card rounded-2xl p-5">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-display text-sm font-extrabold flex items-center justify-center mb-3">01</div>
+                            <h3 class="font-display text-base font-bold text-[#F0F6FC]">Muammo yoki xizmatni tanlang</h3>
+                            <p class="text-sm text-[#9BA3B0] mt-1.5">Kerakli xizmat turini, tumanni va taxminiy vaqtni belgilang yoki pastki burchakdagi Gemini AI dan maslahat oling.</p>
+                        </div>
+                        <div class="glass-card rounded-2xl p-5">
+                            <div class="w-9 h-9 rounded-xl bg-amber-400/15 text-amber-400 border border-amber-400/30 font-display text-sm font-extrabold flex items-center justify-center mb-3">02</div>
+                            <h3 class="font-display text-base font-bold text-[#F0F6FC]">Usta reytingi va narxini solishtiring</h3>
+                            <p class="text-sm text-[#9BA3B0] mt-1.5">Tajriba, bajarilgan ishlar soni, portfolio rasmlari va narxnoma bilan tanishing.</p>
+                        </div>
+                        <div class="glass-card rounded-2xl p-5">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-display text-sm font-extrabold flex items-center justify-center mb-3">03</div>
+                            <h3 class="font-display text-base font-bold text-[#F0F6FC]">Promokod bilan buyurtma bering</h3>
+                            <p class="text-sm text-[#9BA3B0] mt-1.5">Buyurtma oynasida USTA20, QISH15 yoki VIP30 kodini qo‘llab, chegirmali summani ko‘ring.</p>
+                        </div>
+                        <div class="glass-card rounded-2xl p-5">
+                            <div class="w-9 h-9 rounded-xl bg-amber-400/15 text-amber-400 border border-amber-400/30 font-display text-sm font-extrabold flex items-center justify-center mb-3">04</div>
+                            <h3 class="font-display text-base font-bold text-[#F0F6FC]">Ishni qabul qiling va kafolat oling</h3>
+                            <p class="text-sm text-[#9BA3B0] mt-1.5">Usta ishni ozoda yakunlaydi, siz natijani tekshirasiz va kafolat taloniga ega bo‘lasiz.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customer Reviews -->
+                <div class="space-y-5">
+                    <div>
+                        <span class="text-amber-400 text-xs font-bold uppercase tracking-wider">Mijozlar fikri</span>
+                        <h2 class="section-title font-display font-extrabold text-[#F0F6FC] mt-0.5">UstaTop xizmatidan mamnun foydalanuvchilar</h2>
+                    </div>
+                    <div id="home-reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             2. XIZMATLAR (SERVICES) VIEW — 10 DETAILED SERVICES
+             ===================================================== -->
+        <section id="view-xizmatlar" class="page-view">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20 space-y-7">
+                <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                    <div>
+                        <span class="text-emerald-400 text-xs font-bold uppercase tracking-wider">To‘liq katalog • 10 ta xizmat</span>
+                        <h1 class="section-title font-display font-extrabold text-[#F0F6FC] mt-1">Maishiy, muhandislik va ta’mirlash xizmatlari</h1>
+                        <p class="text-[#9BA3B0] text-[15.5px] mt-1.5 max-w-2xl">
+                            Har bir xizmat tarkibiga kiruvchi ishlar ro‘yxati, taxminiy davomiyligi, kafolat muddati va boshlang‘ich narxi ko‘rsatilgan.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2" id="service-category-filters">
+                        <button type="button" data-cat="all" onclick="filterServices('all', this)" class="svc-filter-btn px-3.5 py-2.5 rounded-xl text-sm font-bold bg-emerald-500 text-[#0D1117] transition-all whitespace-nowrap">Barchasi (10)</button>
+                        <button type="button" data-cat="texnika" onclick="filterServices('texnika', this)" class="svc-filter-btn px-3.5 py-2.5 rounded-xl text-sm font-bold bg-[#1F2630] border border-[#30363D] text-[#F0F6FC] hover:bg-[#28313E] transition-all whitespace-nowrap">Muhandislik & Texnika</button>
+                        <button type="button" data-cat="interyer" onclick="filterServices('interyer', this)" class="svc-filter-btn px-3.5 py-2.5 rounded-xl text-sm font-bold bg-[#1F2630] border border-[#30363D] text-[#F0F6FC] hover:bg-[#28313E] transition-all whitespace-nowrap">Ta’mir & Interyer</button>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-3 px-1">
+                    <p id="services-result-counter" class="text-sm text-[#9BA3B0]">10 ta xizmat ko‘rsatilmoqda</p>
+                    <button type="button" onclick="resetServiceFilters()" class="text-sm font-semibold text-emerald-400 hover:underline whitespace-nowrap">Filterni tiklash</button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="all-services-grid"></div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             3. USTALAR (MASTERS) VIEW — 12 MASTERS & FILTERS
+             ===================================================== -->
+        <section id="view-ustalar" class="page-view">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20 space-y-6">
+                <div>
+                    <span class="text-emerald-400 text-xs font-bold uppercase tracking-wider">Mutaxassislar bazasi • 12 nafar usta</span>
+                    <h1 class="section-title font-display font-extrabold text-[#F0F6FC] mt-1">Toshkent bo‘ylab malakali ustalar</h1>
+                    <p class="text-[#9BA3B0] text-[15.5px] mt-1">Tuman, mutaxassislik, minimal reyting va saralash bo‘yicha mos ustani tanlang.</p>
+                </div>
+
+                <!-- Filter Bar -->
+                <div class="glass-card rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                    <div class="relative">
+                        <i data-lucide="search" class="w-4 h-4 text-[#9BA3B0] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="masters-search-input" oninput="applyMasterFilters()" placeholder="Ism yoki ish turi..." class="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-[#0D1117] border border-[#30363D] text-[15px] text-[#F0F6FC] placeholder-[#9BA3B0]/70 focus:outline-none focus:border-emerald-500">
+                    </div>
+
+                    <select id="masters-specialty-select" onchange="applyMasterFilters()" class="px-3.5 py-2.5 rounded-xl bg-[#0D1117] border border-[#30363D] text-[15px] text-[#F0F6FC] focus:outline-none focus:border-emerald-500">
+                        <option value="">Barcha mutaxassisliklar</option>
+                        <option value="Santexnik">Santexnik</option>
+                        <option value="Elektrik">Elektrik</option>
+                        <option value="Konditsioner ustasi">Konditsioner ustasi</option>
+                        <option value="Mebel ustasi">Mebel ustasi</option>
+                        <option value="Kafel va plitka ustasi">Kafel va plitka ustasi</option>
+                        <option value="Malyar va pardozchi">Malyar va pardozchi</option>
+                        <option value="Maishiy texnika ustasi">Maishiy texnika ustasi</option>
+                        <option value="Eshik va qulf ustasi">Eshik va qulf ustasi</option>
+                        <option value="Gipsokarton va shift ustasi">Gipsokarton va shift ustasi</option>
+                        <option value="Payvandchi va metall ustasi">Payvandchi va metall ustasi</option>
+                    </select>
+
+                    <select id="masters-district-select" onchange="applyMasterFilters()" class="px-3.5 py-2.5 rounded-xl bg-[#0D1117] border border-[#30363D] text-[15px] text-[#F0F6FC] focus:outline-none focus:border-emerald-500">
+                        <option value="">Barcha tumanlar</option>
+                        <option value="Chilonzor">Chilonzor</option>
+                        <option value="Yunusobod">Yunusobod</option>
+                        <option value="Mirzo Ulug'bek">Mirzo Ulug'bek</option>
+                        <option value="Yakkasaroy">Yakkasaroy</option>
+                        <option value="Shayxontohur">Shayxontohur</option>
+                        <option value="Sergeli">Sergeli</option>
+                        <option value="Olmazor">Olmazor</option>
+                        <option value="Yashnobod">Yashnobod</option>
+                    </select>
+
+                    <select id="masters-rating-select" onchange="applyMasterFilters()" class="px-3.5 py-2.5 rounded-xl bg-[#0D1117] border border-[#30363D] text-[15px] text-[#F0F6FC] focus:outline-none focus:border-emerald-500">
+                        <option value="0">Barcha reytinglar</option>
+                        <option value="4.8">4.8 ★ va yuqori</option>
+                        <option value="4.9">4.9 ★ va yuqori</option>
+                        <option value="5.0">Faqat 5.0 ★</option>
+                    </select>
+
+                    <select id="masters-sort-select" onchange="applyMasterFilters()" class="px-3.5 py-2.5 rounded-xl bg-[#0D1117] border border-[#30363D] text-[15px] text-[#F0F6FC] focus:outline-none focus:border-emerald-500">
+                        <option value="rating">Eng yuqori reyting</option>
+                        <option value="price-asc">Narx: arzonidan qimmatiga</option>
+                        <option value="price-desc">Narx: qimmatidan arzoniga</option>
+                        <option value="exp">Tajriba bo‘yicha</option>
+                    </select>
+                </div>
+
+                <!-- Result Counter & Reset -->
+                <div class="flex flex-wrap items-center justify-between gap-3 px-1">
+                    <p id="masters-result-counter" class="text-sm font-medium text-[#9BA3B0]">12 nafar usta topildi</p>
+                    <button type="button" onclick="resetMasterFilters()" class="text-sm font-semibold text-amber-400 hover:text-amber-300 flex items-center gap-1.5 whitespace-nowrap">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        <span>Filtrlarni tozalash</span>
+                    </button>
+                </div>
+
+                <!-- Masters Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="all-masters-grid"></div>
+
+                <!-- Empty State -->
+                <div id="masters-empty-state" class="hidden glass-card rounded-3xl p-10 text-center my-6">
+                    <div class="w-14 h-14 rounded-2xl bg-[#1F2630] border border-[#30363D] flex items-center justify-center mx-auto text-[#9BA3B0] mb-3.5">
+                        <i data-lucide="search-x" class="w-7 h-7"></i>
+                    </div>
+                    <h2 class="font-display text-xl font-bold text-[#F0F6FC]">Mos usta topilmadi</h2>
+                    <p class="text-[#9BA3B0] text-[15px] mt-1.5 max-w-md mx-auto">Tanlangan qidiruv so‘zi yoki filtrlar bo‘yicha usta topilmadi. Filtrlarni tozalab qaytadan urinib ko‘ring.</p>
+                    <button type="button" onclick="resetMasterFilters()" class="mt-5 px-5 py-2.5 rounded-xl bg-emerald-500 text-[#0D1117] font-bold text-sm hover:bg-emerald-400 transition-colors">
+                        Filtrlarni tozalash
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             4. CHEGIRMALAR (PROMOS) VIEW — 6 PROMOS, CALCULATOR, BUNDLES & RULES
+             ===================================================== -->
+        <section id="view-chegirmalar" class="page-view">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20 space-y-10">
+                <div class="glass-card rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-[#161B22] via-[#161B22] to-[#1F2630]">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <div class="lg:col-span-8">
+                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-300 text-xs font-bold mb-2.5">
+                                <i data-lucide="ticket" class="w-3.5 h-3.5"></i> Aksiya va tejamkorlik markazi
+                            </span>
+                            <h1 class="section-title font-display font-extrabold text-[#F0F6FC]">
+                                Promokodlar, mavsumiy paketlar va kalkulyator
+                            </h1>
+                            <p class="text-[#9BA3B0] text-[15.5px] mt-2 leading-relaxed max-w-2xl">
+                                6 ta faol promokoddan birini tanlang, kalkulyator orqali chegirma miqdorini hisoblang yoki <strong class="text-emerald-400">Ustaga qo‘llash</strong> tugmasi bilan darhol ustalar sahifasiga o‘ting.
+                            </p>
+                        </div>
+                        <div class="lg:col-span-4 bg-[#0D1117] rounded-2xl p-4 border border-[#30363D] space-y-2">
+                            <h2 class="font-display font-bold text-[#F0F6FC] text-sm flex items-center gap-2">
+                                <i data-lucide="info" class="w-4 h-4 text-emerald-400"></i> Foydalanish qoidalari
+                            </h2>
+                            <ol class="text-sm text-[#9BA3B0] space-y-1.5 list-decimal list-inside">
+                                <li><strong class="text-[#F0F6FC]">USTA20</strong>, <strong class="text-[#F0F6FC]">YANGI50</strong>, <strong class="text-[#F0F6FC]">QISH15</strong> yoki <strong class="text-[#F0F6FC]">VIP30</strong> ni tanlang.</li>
+                                <li>Kalkulyatorda xizmat summasini kiritib tekshiring.</li>
+                                <li>Buyurtma oynasida <strong class="text-amber-300">Qo‘llash</strong> tugmasini bosing.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Discount Calculator -->
+                <div class="glass-card rounded-3xl p-6 border border-emerald-500/30">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                        <div>
+                            <span class="text-emerald-400 text-xs font-bold uppercase tracking-wider">Tejamkorlik hisoblagichi</span>
+                            <h2 class="font-display text-xl font-extrabold text-[#F0F6FC] mt-0.5">Chegirma kalkulyatori</h2>
+                        </div>
+                        <span class="text-sm text-[#9BA3B0]">Summani va promokodni tanlang</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+                        <div class="md:col-span-4">
+                            <label for="calc-amount-input" class="block text-sm font-semibold text-[#F0F6FC] mb-1.5">Xizmat summasi (so‘m)</label>
+                            <input type="number" id="calc-amount-input" value="250000" min="0" step="10000" oninput="calculatePromoDiscount()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0D1117] border border-[#30363D] text-[15px] font-semibold text-[#F0F6FC] focus:outline-none focus:border-emerald-500">
+                        </div>
+                        <div class="md:col-span-4">
+                            <label for="calc-promo-select" class="block text-sm font-semibold text-[#F0F6FC] mb-1.5">Promokodni tanlang</label>
+                            <select id="calc-promo-select" onchange="calculatePromoDiscount()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0D1117] border border-[#30363D] text-[15px] font-semibold text-[#F0F6FC] focus:outline-none focus:border-emerald-500">
+                                <option value="USTA20">USTA20 — 20% chegirma</option>
+                                <option value="YANGI50">YANGI50 — 50 000 so'm (200 000+ dan)</option>
+                                <option value="QISH15">QISH15 — 15% chegirma</option>
+                                <option value="VIP30">VIP30 — 30% chegirma</option>
+                                <option value="TOZA10">TOZA10 — 10% chegirma</option>
+                                <option value="USTA100">USTA100 — 100 000 so'm (400 000+ dan)</option>
+                            </select>
+                        </div>
+                        <div class="md:col-span-4 bg-[#1F2630] rounded-2xl p-4 border border-[#30363D] flex items-center justify-between gap-3">
+                            <div>
+                                <p class="text-xs text-[#9BA3B0]">Chegirma: <span id="calc-discount-label" class="font-bold text-amber-400">-50 000 so'm</span></p>
+                                <p class="text-sm font-semibold text-[#F0F6FC] mt-0.5">To‘lov summasi:</p>
+                            </div>
+                            <p id="calc-final-label" class="font-display text-xl font-extrabold text-emerald-400">200 000 so'm</p>
+                        </div>
+                    </div>
+                    <p id="calc-note-text" class="text-sm text-emerald-400 mt-3 font-medium"></p>
+                </div>
+
+                <!-- 6 Promo Codes Grid -->
+                <div class="space-y-4">
+                    <h2 class="font-display text-xl font-bold text-[#F0F6FC]">Faol promokodlar (6 ta)</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="all-promos-page-grid"></div>
+                </div>
+
+                <!-- Seasonal Bundles & Terms -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-2">
+                    <div class="lg:col-span-7 glass-card rounded-3xl p-6 space-y-4">
+                        <h2 class="font-display text-xl font-bold text-[#F0F6FC]">Mavsumiy paket takliflari</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-2xl bg-[#1F2630] border border-[#30363D] space-y-1.5">
+                                <span class="text-xs font-bold text-emerald-400 uppercase">Issiq uy paketi</span>
+                                <h3 class="font-display font-bold text-base text-[#F0F6FC]">Santexnika + Elektrika</h3>
+                                <p class="text-sm text-[#9BA3B0]">Radiator tekshiruvi, quvurlar va elektr shitini birgalikda buyurtma qilganda <strong class="text-amber-300">VIP30</strong> bilan 30% tejang.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-[#1F2630] border border-[#30363D] space-y-1.5">
+                                <span class="text-xs font-bold text-amber-400 uppercase">Yangi xonadon paketi</span>
+                                <h3 class="font-display font-bold text-base text-[#F0F6FC]">Mebel + Eshik + Pardoz</h3>
+                                <p class="text-sm text-[#9BA3B0]">Yangi ko‘chib kirgan xonadonlar uchun 400 000 so‘mdan yuqori ishlarda <strong class="text-emerald-300">USTA100</strong> kodi amal qiladi.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 glass-card rounded-3xl p-6 space-y-3">
+                        <h2 class="font-display text-xl font-bold text-[#F0F6FC]">Aksiya shartlari</h2>
+                        <ul class="text-sm text-[#9BA3B0] space-y-2 list-disc list-inside">
+                            <li>Har bir buyurtmaga bitta eng foydali promokod qo‘llaniladi.</li>
+                            <li>Minimal summa talabi bor kodlar (YANGI50, USTA100) belgilangan summadan boshlab ishlaydi.</li>
+                            <li>Promokod qo‘llangan buyurtmalarda ham usta ishiga standart kafolat saqlanadi.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             5. ALOQA (CONTACT, BRANCHES, COVERAGE & 6-ITEM FAQ) VIEW
+             ===================================================== -->
+        <section id="view-aloqa" class="page-view">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20 space-y-8">
+                <div>
+                    <span class="text-emerald-400 text-xs font-bold uppercase tracking-wider">Yordam va aloqa markazi</span>
+                    <h1 class="section-title font-display font-extrabold text-[#F0F6FC] mt-1">Biz bilan bog‘laning</h1>
+                    <p class="text-[#9BA3B0] text-[15.5px] mt-1">Savol, taklif, usta sifatida qo‘shilish yoki buyurtma yuzasidan bizga yozing.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-7">
+                    <!-- Contact Form -->
+                    <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-7">
+                        <h2 class="font-display text-xl font-bold text-[#F0F6FC] mb-4">Murojaat yuborish</h2>
+                        <form id="contact-page-form" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="contact-name" class="block text-sm font-semibold text-[#F0F6FC] mb-1.5">Ism-familiyangiz</label>
+                                    <input type="text" id="contact-name" required placeholder="Azizbek Karimov" class="w-full px-4 py-2.5 rounded-xl bg-[#0D1117] border border-[#30363D] text-[15px] text-[#F0F6FC] focus:outline-none focus:border-emerald-500">
+                                </div>
+                                <div>
+                                    <label for="contact-phone" class="block text-sm font-semibold text-[#F0F6FC] mb-1.5">Telefon raqam</label>
+                                    <input type="tel" id="contact-phone" required placeholder="+998 90 123 45 67" class="w-full px-4 py-2.5 rounded-xl bg-[#0D1117] border border-[#30363D] text-[15px] text-[#F0F6FC] focus:outline-none focus:border-emerald-500">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="contact-topic" class="block text-sm font-semibold text-[#F0F6FC] mb-1.5">Murojaat mavzusi</label>
+                                <select id="contact-topic" class="w-full px-4 py-2.5 rounded-xl bg-[#0D1117] border border-[#30363D] text-[15px] text-[#F0F6FC] focus:outline-none focus:border-emerald-500">
+                                    <option value="Buyurtma bo‘yicha yordam">Buyurtma bo‘yicha yordam</option>
+                                    <option value="Usta sifatida qo‘shilish">Usta sifatida qo‘shilish</option>
+                                    <option value="Promokod va chegirmalar">Promokod va chegirmalar</option>
+                                    <option value="Kafolat va sifat nazorati">Kafolat va sifat nazorati</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="contact-message" class="block text-sm font-semibold text-[#F0F6FC] mb-1.5">Xabar matni</label>
+                                <textarea id="contact-message" rows="4" required placeholder="Xabaringizni batafsil yozing..." class="w-full px-4 py-2.5 rounded-xl bg-[#0D1117] border border-[#30363D] text-[15px] text-[#F0F6FC] focus:outline-none focus:border-emerald-500"></textarea>
+                            </div>
+                            <button type="submit" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#0D1117] font-bold text-[15px] shadow-sm transition-all active:scale-95">
+                                Xabarni yuborish
+                            </button>
+                            <div id="contact-confirmation-box" class="hidden p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/35 text-sm text-emerald-200"></div>
+                        </form>
+                    </div>
+
+                    <!-- Office, Hours & District Coverage -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="glass-card rounded-3xl p-6 space-y-3.5">
+                            <h2 class="font-display text-lg font-bold text-[#F0F6FC]">Toshkent bosh ofisi va ish vaqti</h2>
+                            <div class="flex items-start gap-3 text-[15px] text-[#9BA3B0]">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span>Toshkent sh., Yunusobod tumani, Amir Temur shoh ko‘chasi, 108-uy</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-[15px] text-[#9BA3B0]">
+                                <i data-lucide="clock" class="w-5 h-5 text-amber-400 shrink-0"></i>
+                                <span>Dushanba – Yakshanba: 08:00 – 22:00 (Shoshilinch chaqiruv 24/7)</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-[15px] text-[#9BA3B0]">
+                                <i data-lucide="phone-call" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                                <span>+998 (71) 200-44-55 • support@ustatop.uz</span>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-3xl p-6 space-y-3.5">
+                            <h2 class="font-display text-lg font-bold text-[#F0F6FC]">Hududiy punktlar va qamrov</h2>
+                            <p class="text-sm text-[#9BA3B0]">Tumaningizni tanlang — xizmat ko‘rsatish vaqti va faol yo‘nalishlar ma’lumotini ko‘ring:</p>
+                            <select id="coverage-district-select" onchange="updateDistrictCoverage()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0D1117] border border-[#30363D] text-[15px] text-[#F0F6FC] focus:outline-none focus:border-emerald-500">
+                                <option value="Chilonzor">Chilonzor tumani (Janubiy punkt)</option>
+                                <option value="Yunusobod">Yunusobod tumani (Bosh markaz)</option>
+                                <option value="Mirzo Ulug'bek">Mirzo Ulug'bek tumani (Sharqiy punkt)</option>
+                                <option value="Yakkasaroy">Yakkasaroy tumani (Markaziy punkt)</option>
+                                <option value="Shayxontohur">Shayxontohur tumani</option>
+                                <option value="Sergeli">Sergeli tumani</option>
+                                <option value="Olmazor">Olmazor tumani</option>
+                                <option value="Yashnobod">Yashnobod tumani</option>
+                            </select>
+                            <div id="district-coverage-info" class="p-4 rounded-2xl bg-[#1F2630] border border-[#30363D] text-sm text-[#9BA3B0] space-y-1"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6-Item FAQ Accordion -->
+                <div class="glass-card rounded-3xl p-6 sm:p-7 space-y-4">
+                    <div>
+                        <span class="text-amber-400 text-xs font-bold uppercase tracking-wider">Savol-javob</span>
+                        <h2 class="font-display text-xl font-bold text-[#F0F6FC] mt-0.5">Ko‘p beriladigan savollar (6 ta)</h2>
+                    </div>
+                    <div id="faq-accordion-list" class="space-y-2.5"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             6. KIRISH (LOGIN) VIEW
+             ===================================================== -->
+        <section id="view-login" class="page-view">
+            <div class="max-w-lg mx-auto px-4 pt-10 pb-20">
+                <div class="glass-card rounded-3xl p-6 sm:p-8">
+                    <div class="text-center mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="log-in" class="w-6 h-6"></i>
+                        </div>
+                        <h1 class="font-display text-2xl font-extrabold text-[#F0F6FC]">Hisobga kirish</h1>
+                        <p class="text-sm text-[#9BA3B0] mt-1">Buyurtmalar tarixi va profil sozlamalarini boshqaring</p>
+                    </div>
+
+                    <form id="login-page-form" class="space-y-4">
+                        <div>
+                            <label for="login-identity" class="block text-sm font-semibold text-[#F0F6FC] mb-1.5">Telefon raqam yoki Email</label>
+                            <input type="text" id="login-identity" required placeholder="+998 90 123 45 67" class="w-full px-4 py-2.5 rounded-xl bg-[#0D1117] border border-[#30363D] text-[15px] text-[#F0F6FC] focus:outline-none focus:border-emerald-500">
+                        </div>
+                        <div>
+                            <label for="login-password" class="block text-sm font-semibold text-[#F0F6FC] mb-1.5">Parol</label>
+                            <input type="password" id="login-password" required minlength="4" placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl bg-[#0D1117] border border-[#30363D] text-[15px] text-[#F0F6FC] focus:outline-none focus:border-emerald-500">
+                        </div>
+                        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#0D1117] font-bold text-[15px] shadow-sm transition-all">
+                            Kirish
+                        </button>
+                    </form>
+
+                    <div id="login-status-box" class="hidden mt-4 p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/35 text-sm text-emerald-200"></div>
+
+                    <p class="text-center text-sm text-[#9BA3B0] mt-5">
+                        Hisobingiz yo‘qmi?
+                        <button type="button" onclick="navigateTo('register')" class="text-emerald-400 font-semibold hover:underline">Ro‘yxatdan o‘ting</button>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             7. RO'YXATDAN O'TISH (REGISTER) VIEW
+             ===================================================== -->
+        <section id="view-register" class="page-view">
+            <div class="max-w-xl mx-auto px-4 pt-8 pb-20">
+                <div class="glass-card rounded-3xl p-6 sm:p-8">
+                    <div class="text-center mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-400/15 border border-amber-400/30 text-amber-400 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="user-plus" class="w-6 h-6"></i>
+                        </div>
+                        <h1 class="font-display text-2xl font-extrabold text-[#F0F6FC]">Ro‘yxatdan o‘tish</h1>
+                        <p class="text-sm text-[#9BA3B0] mt-1">Mijoz yoki usta sifatida profilingizni yarating</p>
+                    </div>
+
+                    <form id="register-page-form" class="space-y-4">
+                        <div>
+                            <label for="reg-role" class="block text-sm font-semibold text-[#F0F6FC] mb-1.5">Rolni tanlang</label>
+                            <select id="reg-role" class="w-full px-4 py-2.5 rounded-xl bg-[#0D1117] border border-[#30363D] text-[15px] text-[#F0F6FC] focus:outline-none focus:border-emerald-500">
+                                <option value="Mijoz">Mijoz (Usta chaqirish uchun)</option>
+                                <option value="Usta">Usta (Buyurtma olish uchun)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="reg-fullname" class="block text-sm font-semibold text-[#F0F6FC] mb-1.5">To‘liq ismingiz</label>
+                            <input type="text" id="reg-fullname" required placeholder="Jasurbek Abdullayev" class="w-full px-4 py-2.5 rounded-xl bg-[#0D1117] border border-[#30363D] text-[15px] text-[#F0F6FC] focus:outline-none focus:border-emerald-500">
+                        </div>
+                        <div>
+                            <label for="reg-phone" class="block text-sm font-semibold text-[#F0F6FC] mb-1.5">Telefon raqamingiz</label>
+                            <input type="tel" id="reg-phone" required placeholder="+998 90 123 45 67" class="w-full px-4 py-2.5 rounded-xl bg-[#0D1117] border border-[#30363D] text-[15px] text-[#F0F6FC] focus:outline-none focus:border-emerald-500">
+                        </div>
+                        <div>
+                            <label for="reg-password" class="block text-sm font-semibold text-[#F0F6FC] mb-1.5">Parol yarating</label>
+                            <input type="password" id="reg-password" required minlength="6" placeholder="Kamida 6 ta belgi" class="w-full px-4 py-2.5 rounded-xl bg-[#0D1117] border border-[#30363D] text-[15px] text-[#F0F6FC] focus:outline-none focus:border-emerald-500">
+                        </div>
+                        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#0D1117] font-bold text-[15px] shadow-sm transition-all">
+                            Ro‘yxatdan o‘tish
+                        </button>
+                    </form>
+
+                    <div id="register-status-box" class="hidden mt-4 p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/35 text-sm text-emerald-200"></div>
+
+                    <p class="text-center text-sm text-[#9BA3B0] mt-5">
+                        Allaqachon hisobingiz bormi?
+                        <button type="button" onclick="navigateTo('login')" class="text-emerald-400 font-semibold hover:underline">Kirish</button>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         FOOTER
+         ========================================================= -->
+    <footer class="border-t border-[#30363D] bg-[#161B22] relative z-10 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="md:col-span-2 space-y-2.5">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-500 flex items-center justify-center text-[#0D1117]">
+                        <i data-lucide="wrench" class="w-4 h-4 stroke-[2.4]"></i>
+                    </div>
+                    <span class="font-display text-xl font-extrabold text-[#F0F6FC]">Usta<span class="text-emerald-400">Top</span></span>
+                </div>
+                <p class="text-sm text-[#9BA3B0] max-w-md leading-relaxed">
+                    Toshkent shahrining 8 ta tumanida ishonchli maishiy va ta’mirlash ustalari, shaffof narxlar, promokodlar va Gemini AI maslahatchi platformasi.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="font-display font-bold text-[#F0F6FC] text-base mb-2.5">Bo‘limlar</h3>
+                <ul class="space-y-1.5 text-sm text-[#9BA3B0]">
+                    <li><button type="button" onclick="navigateTo('home')" class="hover:text-emerald-400 transition-colors">Asosiy sahifa</button></li>
+                    <li><button type="button" onclick="navigateTo('xizmatlar')" class="hover:text-emerald-400 transition-colors">Xizmatlar katalogi (10)</button></li>
+                    <li><button type="button" onclick="navigateTo('ustalar')" class="hover:text-emerald-400 transition-colors">Ustalar bazasi (12)</button></li>
+                    <li><button type="button" onclick="navigateTo('chegirmalar')" class="hover:text-amber-400 transition-colors">Promokodlar va chegirmalar</button></li>
+                    <li><button type="button" onclick="navigateTo('aloqa')" class="hover:text-emerald-400 transition-colors">Aloqa markazi</button></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="font-display font-bold text-[#F0F6FC] text-base mb-2.5">Aloqa</h3>
+                <ul class="space-y-1.5 text-sm text-[#9BA3B0]">
+                    <li>+998 (71) 200-44-55</li>
+                    <li>support@ustatop.uz</li>
+                    <li>08:00 – 22:00 (Har kuni)</li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-[#30363D] py-4 text-center text-xs text-[#9BA3B0]">
+            © 2026 UstaTop. Barcha huquqlar himoyalangan.
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         FLOATING BOTTOM-RIGHT GEMINI AI LAUNCHER & DRAWER
+         ========================================================= -->
+    <div id="ai-drawer-panel" class="fixed bottom-20 right-4 sm:right-5 z-40 w-[calc(100vw-2rem)] sm:w-[390px] bg-[#161B22] border border-[#30363D] rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[75vh]">
+        <!-- Drawer Header -->
+        <div class="px-4 py-3.5 bg-[#1F2630] border-b border-[#30363D] flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-emerald-500 text-[#0D1117] flex items-center justify-center shrink-0">
+                    <i data-lucide="sparkles" class="w-4 h-4 stroke-[2.3]"></i>
+                </div>
+                <div class="min-w-0">
+                    <h2 class="font-display font-bold text-sm text-[#F0F6FC] truncate">Gemini AI Maslahatchi</h2>
+                    <p id="ai-drawer-mode-label" class="text-[11px] text-emerald-400 truncate">Aqlli maslahatchi faol</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1 shrink-0">
+                <button type="button" onclick="toggleAIDrawerSettings()" title="API sozlamalari" aria-label="API sozlamalari" class="p-1.5 rounded-lg text-[#9BA3B0] hover:text-amber-400 hover:bg-[#161B22] transition-colors">
+                    <i data-lucide="key-round" class="w-4 h-4"></i>
+                </button>
+                <button type="button" onclick="clearAIChatHistory()" title="Tarixni tozalash" aria-label="Tarixni tozalash" class="p-1.5 rounded-lg text-[#9BA3B0] hover:text-rose-400 hover:bg-[#161B22] transition-colors">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+                <button type="button" onclick="closeAIDrawer()" title="Yopish" aria-label="Yopish" class="p-1.5 rounded-lg text-[#9BA3B0] hover:text-[#F0F6FC] hover:bg-[#161B22] transition-colors">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Optional Persisted API Key Bar -->
+        <div id="ai-drawer-settings" class="hidden px-4 py-3 bg-[#1F2630]/95 border-b border-[#30363D] space-y-2">
+            <label for="ai-drawer-key-input" class="block text-xs font-semibold text-amber-300">Gemini API Key (ixtiyoriy, localStorage)</label>
+            <div class="flex gap-1.5">
+                <input type="password" id="ai-drawer-key-input" placeholder="AIzaSy... kalit" class="flex-1 min-w-0 px-3 py-1.5 rounded-xl bg-[#0D1117] border border-[#30363D] text-xs text-[#F0F6FC] focus:outline-none focus:border-emerald-500">
+                <button type="button" onclick="saveAIDrawerKey()" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#0D1117] text-xs font-bold shrink-0">Saqlash</button>
+                <button type="button" onclick="clearAIDrawerKey()" class="px-2.5 py-1.5 rounded-xl bg-[#161B22] hover:bg-[#0D1117] border border-[#30363D] text-[#9BA3B0] text-xs font-semibold shrink-0">O‘chirish</button>
+            </div>
+        </div>
+
+        <!-- Chat Messages -->
+        <div id="ai-drawer-messages" class="p-4 space-y-3 overflow-y-auto flex-1 min-h-[220px] max-h-[320px] bg-[#0D1117]/80"></div>
+
+        <!-- Quick Prompts -->
+        <div class="px-3 py-2 bg-[#161B22] border-t border-[#30363D] flex gap-1.5 overflow-x-auto no-scrollbar">
+            <button type="button" onclick="sendQuickAIPrompt('Kran tomchilayapti, nima qilsam bo‘ladi?')" class="px-2.5 py-1 rounded-lg bg-[#1F2630] hover:bg-emerald-500/15 text-xs text-[#F0F6FC] hover:text-emerald-300 border border-[#30363D] whitespace-nowrap shrink-0">💧 Kran tomchisi</button>
+            <button type="button" onclick="sendQuickAIPrompt('Qanday chegirma va promokodlar bor?')" class="px-2.5 py-1 rounded-lg bg-[#1F2630] hover:bg-amber-400/15 text-xs text-amber-300 border border-amber-400/30 whitespace-nowrap shrink-0">🎟️ Promokodlar</button>
+            <button type="button" onclick="sendQuickAIPrompt('Konditsioner sovutmayapti, sababi nima?')" class="px-2.5 py-1 rounded-lg bg-[#1F2630] hover:bg-emerald-500/15 text-xs text-[#F0F6FC] hover:text-emerald-300 border border-[#30363D] whitespace-nowrap shrink-0">❄️ Konditsioner</button>
+            <button type="button" onclick="sendQuickAIPrompt('Xizmat narxlari qancha?')" class="px-2.5 py-1 rounded-lg bg-[#1F2630] hover:bg-emerald-500/15 text-xs text-[#F0F6FC] hover:text-emerald-300 border border-[#30363D] whitespace-nowrap shrink-0">💰 Narxlar</button>
+        </div>
+
+        <!-- Chat Input -->
+        <form id="ai-drawer-form" class="p-3 bg-[#161B22] border-t border-[#30363D] flex items-center gap-2">
+            <input type="text" id="ai-drawer-input" placeholder="Savolingizni yozing..." autocomplete="off" class="flex-1 min-w-0 bg-[#0D1117] border border-[#30363D] rounded-xl px-3.5 py-2 text-sm text-[#F0F6FC] placeholder-[#9BA3B0]/70 focus:outline-none focus:border-emerald-500">
+            <button type="submit" id="ai-drawer-send-btn" aria-label="Yuborish" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#0D1117] font-bold text-sm transition-all active:scale-95 shrink-0 flex items-center gap-1">
+                <span>Yuborish</span>
+                <i data-lucide="send" class="w-3.5 h-3.5"></i>
+            </button>
+        </form>
+    </div>
+
+    <!-- Bottom-Right Floating AI Launcher Button -->
+    <button type="button" id="ai-fab-btn" onclick="toggleAIDrawer()" aria-label="Gemini AI yordamchini ochish" class="fixed bottom-5 right-5 z-40 h-13 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-[#0D1117] font-display font-bold text-sm shadow-xl shadow-emerald-950/60 flex items-center gap-2 transition-all active:scale-95 whitespace-nowrap">
+        <i data-lucide="sparkles" class="w-4 h-4 stroke-[2.4] shrink-0"></i>
+        <span>Gemini AI</span>
+    </button>
+
+    <!-- =========================================================
+         MASTER DETAIL MODAL (PORTFOLIO & SERVICE PRICE LIST)
+         ========================================================= -->
+    <div id="profile-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto" onclick="handleBackdropClick(event, 'profile-modal')">
+        <div class="modal-box bg-[#161B22] border border-[#30363D] rounded-3xl max-w-2xl w-full p-6 relative shadow-2xl my-6">
+            <button type="button" onclick="closeModal('profile-modal')" aria-label="Yopish" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-[#1F2630] hover:bg-[#28313E] flex items-center justify-center text-[#9BA3B0] hover:text-[#F0F6FC]">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4 pb-4 border-b border-[#30363D]">
+                <img id="prof-modal-img" src="" alt="Usta" data-fallback="https://placehold.co/200x200/161B22/10B981?text=Usta" onerror="handleImageFallback(this)" class="w-20 h-20 rounded-2xl object-cover border border-emerald-500/40 shrink-0">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h3 id="prof-modal-name" class="font-display text-xl font-bold text-[#F0F6FC]">Usta ismi</h3>
+                        <span id="prof-modal-rating" class="px-2.5 py-0.5 rounded-lg bg-amber-400/15 text-amber-300 border border-amber-400/35 text-xs font-bold">★ 4.9</span>
+                    </div>
+                    <p id="prof-modal-meta" class="text-sm text-[#9BA3B0] mt-1">Mutaxassislik • Tuman • Tajriba</p>
+                </div>
+            </div>
+
+            <div class="mt-4 space-y-4">
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1">Mutaxassis haqida</h4>
+                    <p id="prof-modal-bio" class="text-[15px] text-[#9BA3B0] leading-relaxed"></p>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">Xizmatlar narxnomasi</h4>
+                    <div id="prof-modal-pricelist" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2">Bajarilgan ishlar (Portfolio)</h4>
+                    <div id="prof-modal-portfolio" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+                </div>
+
+                <div class="pt-3 border-t border-[#30363D] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <p class="text-xs text-[#9BA3B0]">Boshlang‘ich chaqiruv narxi</p>
+                        <p id="prof-modal-price" class="font-display text-xl font-extrabold text-emerald-400"></p>
+                    </div>
+                    <button type="button" id="prof-modal-book-btn" class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#0D1117] font-bold text-sm transition-all">
+                        Ustani chaqirish
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         BOOKING ORDER MODAL (WITH INTERACTIVE PROMO CODE)
+         ========================================================= -->
+    <div id="booking-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto" onclick="handleBackdropClick(event, 'booking-modal')">
+        <div class="modal-box bg-[#161B22] border border-[#30363D] rounded-3xl max-w-xl w-full p-6 relative shadow-2xl my-6">
+            <button type="button" onclick="closeModal('booking-modal')" aria-label="Yopish" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-[#1F2630] hover:bg-[#28313E] flex items-center justify-center text-[#9BA3B0] hover:text-[#F0F6FC]">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+
+            <div class="flex items-center gap-3.5 pb-4 border-b border-[#30363D]">
+                <img id="book-modal-img" src="" alt="Usta" data-fallback="https://placehold.co/200x200/161B22/10B981?text=Usta" onerror="handleImageFallback(this)" class="w-14 h-14 rounded-2xl object-cover border border-emerald-500/40 shrink-0">
+                <div>
+                    <span class="text-xs text-emerald-400 font-semibold">Buyurtma berish</span>
+                    <h3 id="book-modal-name" class="font-display text-xl font-bold text-[#F0F6FC]">Usta ismi</h3>
+                    <p id="book-modal-meta" class="text-sm text-[#9BA3B0]">Mutaxassislik • Narx</p>
+                </div>
+            </div>
+
+            <form id="booking-submit-form" class="mt-4 space-y-3.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="book-client-name" class="block text-sm font-semibold text-[#F0F6FC] mb-1">Ismingiz</label>
+                        <input type="text" id="book-client-name" required placeholder="Ismingizni kiriting" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0D1117] border border-[#30363D] text-[15px] text-[#F0F6FC] focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label for="book-client-phone" class="block text-sm font-semibold text-[#F0F6FC] mb-1">Telefon raqamingiz</label>
+                        <input type="tel" id="book-client-phone" required placeholder="+998 90 123 45 67" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0D1117] border border-[#30363D] text-[15px] text-[#F0F6FC] focus:outline-none focus:border-emerald-500">
+                    </div>
+                </div>
+                <div>
+                    <label for="book-client-address" class="block text-sm font-semibold text-[#F0F6FC] mb-1">Manzil (Tuman, mavze, uy)</label>
+                    <input type="text" id="book-client-address" required placeholder="Masalan: Yunusobod 4-kvartal, 18-uy" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0D1117] border border-[#30363D] text-[15px] text-[#F0F6FC] focus:outline-none focus:border-emerald-500">
+                </div>
+                <div>
+                    <label for="book-work-desc" class="block text-sm font-semibold text-[#F0F6FC] mb-1">Muammo yoki ish tavsifi</label>
+                    <textarea id="book-work-desc" rows="2" required placeholder="Nima ta'mirlash yoki o'rnatish kerakligini yozing..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#0D1117] border border-[#30363D] text-[15px] text-[#F0F6FC] focus:outline-none focus:border-emerald-500"></textarea>
+                </div>
+
+                <!-- Interactive Promo Code Section -->
+                <div class="bg-[#1F2630] rounded-2xl p-4 border border-[#30363D] space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <label for="booking-promo-input" class="text-sm font-bold text-amber-400 flex items-center gap-1.5">
+                            <i data-lucide="ticket" class="w-4 h-4"></i> Promokod bormi?
+                        </label>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button type="button" onclick="quickFillPromo('USTA20')" class="px-2 py-0.5 rounded-lg bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 text-xs font-bold border border-amber-400/35">USTA20</button>
+                            <button type="button" onclick="quickFillPromo('YANGI50')" class="px-2 py-0.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-bold border border-emerald-500/35">YANGI50</button>
+                            <button type="button" onclick="quickFillPromo('QISH15')" class="px-2 py-0.5 rounded-lg bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 text-xs font-bold border border-amber-400/35">QISH15</button>
+                            <button type="button" onclick="quickFillPromo('VIP30')" class="px-2 py-0.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-bold border border-emerald-500/35">VIP30</button>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <input type="text" id="booking-promo-input" oninput="syncBookingPromoLive()" placeholder="Promokod (masalan: USTA20)" class="flex-1 px-3.5 py-2 rounded-xl bg-[#0D1117] border border-[#30363D] text-[15px] text-[#F0F6FC] uppercase tracking-wider focus:outline-none focus:border-emerald-500">
+                        <button type="button" onclick="applyBookingPromo()" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#0D1117] font-bold text-sm transition-colors">
+                            Qo‘llash
+                        </button>
+                    </div>
+
+                    <p id="booking-promo-feedback" class="hidden text-sm font-medium"></p>
+
+                    <!-- Price Calculation Summary -->
+                    <div class="pt-2 border-t border-[#30363D] space-y-1 text-sm">
+                        <div class="flex justify-between text-[#9BA3B0]">
+                            <span>Boshlang‘ich chaqiruv narxi:</span>
+                            <span id="book-base-price">80 000 so'm</span>
+                        </div>
+                        <div id="book-discount-row" class="hidden justify-between text-emerald-400 font-semibold">
+                            <span>Chegirma (<span id="book-applied-code">USTA20</span>):</span>
+                            <span id="book-discount-amount">-16 000 so'm</span>
+                        </div>
+                        <div class="flex justify-between text-[#F0F6FC] font-display font-extrabold text-base pt-1">
+                            <span>To‘lov summasi:</span>
+                            <span id="book-final-price" class="text-emerald-400">80 000 so'm</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#0D1117] font-bold text-[15px] transition-all active:scale-95">
+                    Buyurtmani tasdiqlash
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION (BOTTOM-LEFT SO BOTTOM-RIGHT AI NEVER OVERLAPS) -->
+    <div id="toast" class="fixed bottom-5 left-4 sm:left-6 z-50 max-w-sm bg-[#161B22] border border-emerald-500/40 rounded-2xl p-4 shadow-2xl transition-all duration-300 translate-y-28 opacity-0 pointer-events-none">
+        <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            </div>
+            <div>
+                <h5 id="toast-title" class="font-display font-bold text-[#F0F6FC] text-sm">Xabar</h5>
+                <p id="toast-msg" class="text-sm text-[#9BA3B0] mt-0.5 leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================
+        // SAFE NUMBER, SUM FORMATTER & IMAGE FALLBACK HANDLER
+        // =========================================================
+        function safeNumber(val) {
+            const num = Number(val);
+            return Number.isFinite(num) && num >= 0 ? num : 0;
+        }
+
+        function formatSum(amount) {
+            const clean = Math.round(safeNumber(amount));
+            return clean.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + " so'm";
+        }
+
+        function handleImageFallback(imgEl) {
+            if (!imgEl || imgEl.dataset.fallbackApplied === 'true') return;
+            imgEl.dataset.fallbackApplied = 'true';
+            imgEl.src = imgEl.dataset.fallback || 'https://placehold.co/600x400/161B22/10B981?text=UstaTop';
+        }
+
+        function refreshIcons() {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+        }
+
+        // =========================================================
+        // DATA: 6 PROMOS, 10 SERVICES, 12 MASTERS, REVIEWS, FAQ, COVERAGE
+        // =========================================================
+        const promoCodesData = [
+            {
+                code: 'USTA20',
+                badge: '20% CHEGIRMA',
+                title: 'Birinchi buyurtma uchun maxsus sovg‘a',
+                desc: 'Platformamizdan ilk bor usta chaqirayotgan barcha yangi mijozlar uchun 20% chegirma.',
+                type: 'percent',
+                value: 20,
+                minOrder: 0,
+                expiry: '31.12.2026 gacha amal qiladi'
+            },
+            {
+                code: 'YANGI50',
+                badge: "50 000 SO'M",
+                title: "Yirik ta'mirlash ishlariga bonus",
+                desc: 'Umumiy qiymati 200 000 so‘mdan oshadigan buyurtmalar uchun 50 000 so‘m naqd chegirma.',
+                type: 'fixed',
+                value: 50000,
+                minOrder: 200000,
+                expiry: '200 000 so‘mdan yuqori ishlarga'
+            },
+            {
+                code: 'QISH15',
+                badge: '15% CHEGIRMA',
+                title: 'Isitish va santexnika mavsumi',
+                desc: 'Santexnika, radiator, issiq pol va isitish qozonlari xizmatlari uchun 15% chegirma.',
+                type: 'percent',
+                value: 15,
+                minOrder: 0,
+                expiry: 'Mavsumiy aksiya'
+            },
+            {
+                code: 'VIP30',
+                badge: '30% CHEGIRMA',
+                title: 'Kompleks buyurtmalar uchun maksimal chegirma',
+                desc: 'Bir nechta xizmat yoki keng ko‘lamli montaj buyurtmalarida 30% chegirma imkoniyati.',
+                type: 'percent',
+                value: 30,
+                minOrder: 0,
+                expiry: 'Cheklangan taklif'
+            },
+            {
+                code: 'TOZA10',
+                badge: '10% CHEGIRMA',
+                title: 'Konditsioner va texnika profilaktikasi',
+                desc: 'Konditsioner yuvish, freon tekshiruvi va maishiy texnika profilaktikasi uchun 10% chegirma.',
+                type: 'percent',
+                value: 10,
+                minOrder: 0,
+                expiry: 'Barcha tumanlarda'
+            },
+            {
+                code: 'USTA100',
+                badge: "100 000 SO'M",
+                title: 'Katta hajmdagi interyer va ta’mir ishlari',
+                desc: '400 000 so‘mdan yuqori buyurtmalarda 100 000 so‘m chegirma taqdim etiladi.',
+                type: 'fixed',
+                value: 100000,
+                minOrder: 400000,
+                expiry: '400 000 so‘mdan yuqori ishlarga'
+            }
+        ];
+
+        const servicesData = [
+            {
+                id: 1,
+                title: 'Santexnika xizmatlari',
+                category: 'texnika',
+                specialtyFilter: 'Santexnik',
+                price: "80 000 so'mdan",
+                duration: '45 – 120 daqiqa',
+                arrival: '30 daqiqa',
+                warranty: '1 yil kafolat',
+                desc: 'Suv ta’minoti, kanalizatsiya, isitish tizimi va santexnika jihozlarini tezkor montaj hamda ta’mirlash.',
+                includes: ['Kran, smesitel va rakovina o‘rnatish', 'Quvurlar oqishini bartaraf etish', 'Sifon va kanalizatsiya tozalash', 'Bosim va germetiklik tekshiruvi'],
+                image: 'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 2,
+                title: 'Elektrika va montaj',
+                category: 'texnika',
+                specialtyFilter: 'Elektrik',
+                price: "70 000 so'mdan",
+                duration: '40 – 150 daqiqa',
+                arrival: '30 daqiqa',
+                warranty: '1 yil kafolat',
+                desc: 'Xavfsiz elektr tarmog‘i, avtomat shitlar, rozetka va yoritish jihozlarini professional o‘rnatish.',
+                includes: ['Rozetka, kalit va lyustra montaji', 'Avtomat shit va UZO o‘rnatish', 'Qisqa tutashuvni aniqlash va tuzatish', 'Yerga ulanish va yuklama tekshiruvi'],
+                image: 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 3,
+                title: 'Konditsioner ta’miri va tozalash',
+                category: 'texnika',
+                specialtyFilter: 'Konditsioner ustasi',
+                price: "120 000 so'mdan",
+                duration: '60 – 120 daqiqa',
+                arrival: '40 daqiqa',
+                warranty: '6 oy kafolat',
+                desc: 'Split va invertor konditsionerlarni chuqur yuvish, freon quyish, o‘rnatish va diagnostika qilish.',
+                includes: ['Ichki va tashqi blokni bosimda yuvish', 'Freon bosimini o‘lchash va quyish', 'Drenaj tizimini tozalash', 'Sovitish samaradorligini sinash'],
+                image: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 4,
+                title: 'Mebel yig‘ish va ta’mirlash',
+                category: 'interyer',
+                specialtyFilter: 'Mebel ustasi',
+                price: "100 000 so'mdan",
+                duration: '60 – 180 daqiqa',
+                arrival: '45 daqiqa',
+                warranty: '1 yil kafolat',
+                desc: 'Uy va ofis mebellarini chizmalar asosida yig‘ish, petlya va yo‘naltiruvchilarni sozlash.',
+                includes: ['Shkaf, karavot va stol-stul yig‘ish', 'Oshxona garnituri modullarini tekislash', 'Petlya, doljik va furnitura almashtirish', 'Eshiklarning silliq yopilishini sozlash'],
+                image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 5,
+                title: 'Kafel va plitka terish',
+                category: 'interyer',
+                specialtyFilter: 'Kafel va plitka ustasi',
+                price: "140 000 so'm/m²",
+                duration: '1 – 4 kun',
+                arrival: 'Kelishuv asosida',
+                warranty: '2 yil kafolat',
+                desc: 'Hammom, oshxona va yo‘laklarga kafel hamda keramogranitni lazer darajada terish.',
+                includes: ['Sirtni tekislash va gruntlash', 'Lazer tekislikda plitka yotqizish', 'Burchaklarni 45° yoki profil bilan ishlash', 'Choklarni zatirka bilan to‘ldirish'],
+                image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 6,
+                title: 'Bo‘yoq, shpaklyovka va oboy',
+                category: 'interyer',
+                specialtyFilter: 'Malyar va pardozchi',
+                price: "90 000 so'mdan",
+                duration: '1 – 5 kun',
+                arrival: 'Kelishuv asosida',
+                warranty: '1.5 yil kafolat',
+                desc: 'Devor va shiftlarni pardozlash, silliq shpaklyovka, bo‘yash va zamonaviy oboy yopishtirish.',
+                includes: ['Devor yoriqlarini to‘ldirish va silliqlash', 'Astar (grunt) va shpaklyovka qatlamlari', 'Emulsiya bo‘yoq bilan tekis bo‘yash', 'Flizelin va vinil oboylarni choklarsiz yopishtirish'],
+                image: 'https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 7,
+                title: 'Maishiy texnika ta’miri',
+                category: 'texnika',
+                specialtyFilter: 'Maishiy texnika ustasi',
+                price: "90 000 so'mdan",
+                duration: '45 – 120 daqiqa',
+                arrival: '40 daqiqa',
+                warranty: '6 oy kafolat',
+                desc: 'Kir yuvish mashinasi, muzlatkich, gaz plita va mikroto‘lqinli pechlarni joyida ta’mirlash.',
+                includes: ['Elektron plata va datchiklarni tekshirish', 'Nasos, TEN yoki kompressor nosozligini tuzatish', 'Vibratsiya va shovqinni bartaraf etish', 'Ishlash rejimlarini to‘liq sinovdan o‘tkazish'],
+                image: 'https://images.unsplash.com/photo-1626806782281-545865884a3b?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 8,
+                title: 'Eshik va qulf o‘rnatish',
+                category: 'interyer',
+                specialtyFilter: 'Eshik va qulf ustasi',
+                price: "85 000 so'mdan",
+                duration: '40 – 100 daqiqa',
+                arrival: '35 daqiqa',
+                warranty: '1 yil kafolat',
+                desc: 'Kirish va xona eshiklarini montaj qilish, qulf va ruchkalarni almashtirish yoki sozlash.',
+                includes: ['Eshik qutisi (korobka) va eshikni o‘rnatish', 'Mexanik va smart qulf o‘rnatish', 'Lichinka va petlyalarni almashtirish', 'Shovqinsiz yopilishi uchun sozlash'],
+                image: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 9,
+                title: 'Gipsokarton va shift ishlari',
+                category: 'interyer',
+                specialtyFilter: 'Gipsokarton va shift ustasi',
+                price: "110 000 so'mdan",
+                duration: '1 – 3 kun',
+                arrival: 'Kelishuv asosida',
+                warranty: '1.5 yil kafolat',
+                desc: 'Ko‘p bosqichli shiftlar, devor bo‘lmasi va yashirin LED chiroqlar uchun konstruksiyalar yasash.',
+                includes: ['Metall profil karkas yig‘ish', 'Gipsokarton plitalarni mahkamlash', 'Choklarni lenta va shpaklyovka bilan yopish', 'Spot va LED chiroqlar uchun joy tayyorlash'],
+                image: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 10,
+                title: 'Payvandlash va metall ishlari',
+                category: 'texnika',
+                specialtyFilter: 'Payvandchi va metall ustasi',
+                price: "130 000 so'mdan",
+                duration: '60 – 180 daqiqa',
+                arrival: '45 daqiqa',
+                warranty: '1 yil kafolat',
+                desc: 'Darvoza, panjara, zinapoya tutqichi va metall konstruksiyalarni payvandlash hamda mustahkamlash.',
+                includes: ['Metall kronshteyn va tutqichlarni payvandlash', 'Eshik va darvoza ilgaklarini tiklash', 'Choklarni tozalash va zangga qarshi gruntlash', 'Mustahkamlik va xavfsizlikni tekshirish'],
+                image: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=700&q=80'
+            }
+        ];
+
+        const mastersData = [
+            {
+                id: 1,
+                name: 'Jamshid Karimov',
+                specialty: 'Santexnik',
+                district: 'Chilonzor',
+                exp: 9,
+                rating: 4.9,
+                orders: 412,
+                priceNum: 80000,
+                priceText: "80 000 so'mdan",
+                photo: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80',
+                bio: '9 yillik tajribaga ega santexnik usta. Quvurlar, issiq pol, isitish tizimi va zamonaviy santexnika jihozlarini tezkor o‘rnatadi.',
+                priceList: [
+                    { name: 'Smesitel yoki kran almashtirish', price: "80 000 so'm" },
+                    { name: 'Rakovina yoki unitaz o‘rnatish', price: "140 000 so'm" },
+                    { name: 'Quvur oqishini tuzatish', price: "90 000 so'm" },
+                    { name: 'Issiq pol kollektor ulash', price: "220 000 so'm" }
+                ],
+                portfolio: [
+                    { title: 'Chilonzorda issiq pol va kollektor tizimi', img: 'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=500&q=80' },
+                    { title: 'Vanna xonasi jihozlarini o‘rnatish', img: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=500&q=80' }
+                ]
+            },
+            {
+                id: 2,
+                name: 'Sardor Rahimov',
+                specialty: 'Elektrik',
+                district: 'Yunusobod',
+                exp: 11,
+                rating: 5.0,
+                orders: 528,
+                priceNum: 70000,
+                priceText: "70 000 so'mdan",
+                photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80',
+                bio: 'Xavfsizlik standartlariga qat’iy rioya qiluvchi tajribali elektrik. Elektr shitlari, LED yoritish va murakkab montaj ishlarini bajaradi.',
+                priceList: [
+                    { name: 'Rozetka yoki kalit o‘rnatish', price: "70 000 so'm" },
+                    { name: 'Lyustra va LED chiroq ulash', price: "95 000 so'm" },
+                    { name: 'Avtomat shit yig‘ish', price: "250 000 so'm" },
+                    { name: 'Qisqa tutashuvni aniqlash', price: "110 000 so'm" }
+                ],
+                portfolio: [
+                    { title: 'Yunusobodda aqlli taqsimlash shiti', img: 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=500&q=80' },
+                    { title: 'Zamonaviy yoritish tizimi montaji', img: 'https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?auto=format&fit=crop&w=500&q=80' }
+                ]
+            },
+            {
+                id: 3,
+                name: 'Dilshod Tursunov',
+                specialty: 'Konditsioner ustasi',
+                district: "Mirzo Ulug'bek",
+                exp: 7,
+                rating: 4.9,
+                orders: 289,
+                priceNum: 120000,
+                priceText: "120 000 so'mdan",
+                photo: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80',
+                bio: 'Split va invertor konditsionerlarni professional o‘rnatish, freon bilan to‘ldirish va chuqur servis xizmati bo‘yicha mutaxassis.',
+                priceList: [
+                    { name: 'Konditsionerni chuqur yuvish', price: "120 000 so'm" },
+                    { name: 'Freon quyish va diagnostika', price: "150 000 so'm" },
+                    { name: 'Split konditsioner montaji', price: "280 000 so'm" },
+                    { name: 'Drenaj tizimini tozalash', price: "90 000 so'm" }
+                ],
+                portfolio: [
+                    { title: 'Invertor konditsioner montaji', img: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=500&q=80' },
+                    { title: 'Tashqi blokni tozalash va tekshiruv', img: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=500&q=80' }
+                ]
+            },
+            {
+                id: 4,
+                name: 'Bekzod Alimov',
+                specialty: 'Mebel ustasi',
+                district: 'Shayxontohur',
+                exp: 8,
+                rating: 4.9,
+                orders: 340,
+                priceNum: 100000,
+                priceText: "100 000 so'mdan",
+                photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80',
+                bio: 'Oshxona mebellari, kupe shkaflar va yotoq xonasi garniturlarini millimetr aniqligida yig‘ish va sozlash ustasi.',
+                priceList: [
+                    { name: 'Shkaf yoki karavot yig‘ish', price: "100 000 so'm" },
+                    { name: 'Petlya va furnitura almashtirish', price: "85 000 so'm" },
+                    { name: 'Oshxona garnituri montaji', price: "320 000 so'm" },
+                    { name: 'Kupe eshik relslarini sozlash', price: "90 000 so'm" }
+                ],
+                portfolio: [
+                    { title: 'Zamondaviy oshxona garnituri yig‘ish', img: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=500&q=80' },
+                    { title: 'Garderob shkafini o‘rnatish', img: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=500&q=80' }
+                ]
+            },
+            {
+                id: 5,
+                name: 'Otabek Yusupov',
+                specialty: 'Kafel va plitka ustasi',
+                district: 'Olmazor',
+                exp: 12,
+                rating: 5.0,
+                orders: 465,
+                priceNum: 140000,
+                priceText: "140 000 so'm/m²",
+                photo: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=600&q=80',
+                bio: '12 yillik tajribali plitkachi usta. Katta formatli keramogranit, mozaika va hammom devorlarini sifatli teradi.',
+                priceList: [
+                    { name: 'Standart kafel terish (1 m²)', price: "140 000 so'm" },
+                    { name: 'Keramogranit terish (1 m²)', price: "165 000 so'm" },
+                    { name: 'Zatirka va chok yangilash', price: "95 000 so'm" },
+                    { name: 'Oshxona fartugi terish', price: "220 000 so'm" }
+                ],
+                portfolio: [
+                    { title: 'Keramogranit pol va devor ishlari', img: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=500&q=80' },
+                    { title: 'Oshxona fartugi terish', img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=500&q=80' }
+                ]
+            },
+            {
+                id: 6,
+                name: 'Azizbek Normatov',
+                specialty: 'Maishiy texnika ustasi',
+                district: 'Sergeli',
+                exp: 6,
+                rating: 4.8,
+                orders: 215,
+                priceNum: 90000,
+                priceText: "90 000 so'mdan",
+                photo: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80',
+                bio: 'Kir yuvish mashinalari, muzlatkichlar va maishiy texnikalarni joyida diagnostika qilish va ta’mirlash mutaxassisi.',
+                priceList: [
+                    { name: 'Diagnostika va konsultatsiya', price: "90 000 so'm" },
+                    { name: 'Kir yuvish mashinasi ta’miri', price: "140 000 so'm" },
+                    { name: 'Muzlatkich sovitish tizimi', price: "160 000 so'm" },
+                    { name: 'Gaz plita yoki pech sozlash', price: "100 000 so'm" }
+                ],
+                portfolio: [
+                    { title: 'Kir yuvish mashinasi ta’miri', img: 'https://images.unsplash.com/photo-1626806782281-545865884a3b?auto=format&fit=crop&w=500&q=80' },
+                    { title: 'Muzlatkich sovitish tizimi sozlash', img: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=500&q=80' }
+                ]
+            },
+            {
+                id: 7,
+                name: 'Rustam Qodirov',
+                specialty: 'Malyar va pardozchi',
+                district: 'Yakkasaroy',
+                exp: 10,
+                rating: 4.9,
+                orders: 318,
+                priceNum: 90000,
+                priceText: "90 000 so'mdan",
+                photo: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=600&q=80',
+                bio: 'Devor va shiftlarni silliq shpaklyovka qilish, bo‘yash va oboy yopishtirish bo‘yicha tajribali pardozchi usta.',
+                priceList: [
+                    { name: 'Devorlarni bo‘yash (1 m²)', price: "90 000 so'm" },
+                    { name: 'Oboy yopishtirish (1 rulon)', price: "110 000 so'm" },
+                    { name: 'Shpaklyovka va silliqlash', price: "120 000 so'm" },
+                    { name: 'Plintus va dekorativ element', price: "85 000 so'm" }
+                ],
+                portfolio: [
+                    { title: 'Mehmonxona devorlarini bo‘yash', img: 'https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=500&q=80' },
+                    { title: 'Zamonaviy oboy yopishtirish', img: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=500&q=80' }
+                ]
+            },
+            {
+                id: 8,
+                name: 'Sanjarbek Ergashev',
+                specialty: 'Eshik va qulf ustasi',
+                district: 'Yashnobod',
+                exp: 7,
+                rating: 4.8,
+                orders: 244,
+                priceNum: 85000,
+                priceText: "85 000 so'mdan",
+                photo: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=600&q=80',
+                bio: 'Yog‘och va metall eshiklarni o‘rnatish, qulflarni almashtirish hamda eshiklarni shikastlamasdan ochish ustasi.',
+                priceList: [
+                    { name: 'Qulf yoki lichinka almashtirish', price: "85 000 so'm" },
+                    { name: 'Xona eshigini o‘rnatish', price: "180 000 so'm" },
+                    { name: 'Kirish eshigini sozlash', price: "110 000 so'm" },
+                    { name: 'Eshikni ehtiyotkorlik bilan ochish', price: "120 000 so'm" }
+                ],
+                portfolio: [
+                    { title: 'Kirish eshigi va qulf o‘rnatish', img: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=500&q=80' },
+                    { title: 'Xona eshiklarini montaj qilish', img: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=500&q=80' }
+                ]
+            },
+            {
+                id: 9,
+                name: 'Davronbek Sobirov',
+                specialty: 'Santexnik',
+                district: 'Yunusobod',
+                exp: 6,
+                rating: 4.8,
+                orders: 192,
+                priceNum: 85000,
+                priceText: "85 000 so'mdan",
+                photo: 'https://images.unsplash.com/photo-1504257432389-52343af06ae3?auto=format&fit=crop&w=600&q=80',
+                bio: 'Oqova quvurlarini tozalash, smesitel va ariston o‘rnatish bo‘yicha tezkor santexnik mutaxassis.',
+                priceList: [
+                    { name: 'Suv isitkich (ariston) o‘rnatish', price: "150 000 so'm" },
+                    { name: 'Oqova quvurni tozalash', price: "85 000 so'm" },
+                    { name: 'Filtr va kranni almashtirish', price: "95 000 so'm" }
+                ],
+                portfolio: [
+                    { title: 'Suv isitkich va quvurlar montaji', img: 'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=500&q=80' }
+                ]
+            },
+            {
+                id: 10,
+                name: 'Umidjon Xolmatov',
+                specialty: 'Elektrik',
+                district: 'Chilonzor',
+                exp: 8,
+                rating: 4.9,
+                orders: 276,
+                priceNum: 75000,
+                priceText: "75 000 so'mdan",
+                photo: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=600&q=80',
+                bio: 'Kvartira va hovli uylarida elektr liniyalarini tekshirish, stabilizator va rozetkalar o‘rnatish ustasi.',
+                priceList: [
+                    { name: 'Stabilizator ulash', price: "110 000 so'm" },
+                    { name: 'Rozetka va kabel tekshiruvi', price: "75 000 so'm" },
+                    { name: 'Yoritish nuqtasi o‘rnatish', price: "90 000 so'm" }
+                ],
+                portfolio: [
+                    { title: 'Stabilizator va himoya avtomatlari', img: 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=500&q=80' }
+                ]
+            },
+            {
+                id: 11,
+                name: 'Nodirbek Mahmudov',
+                specialty: 'Gipsokarton va shift ustasi',
+                district: 'Yakkasaroy',
+                exp: 9,
+                rating: 4.9,
+                orders: 264,
+                priceNum: 110000,
+                priceText: "110 000 so'mdan",
+                photo: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80',
+                bio: 'Gipsokarton shiftlar, dekorativ tokchalar va ovoz izolyatsiyali devor konstruksiyalari bo‘yicha usta.',
+                priceList: [
+                    { name: 'Gipsokarton konstruksiya (1 m²)', price: "110 000 so'm" },
+                    { name: 'Yashirin LED tokcha yasash', price: "160 000 so'm" },
+                    { name: 'Spot chiroqlar uchun teshik ochish', price: "95 000 so'm" }
+                ],
+                portfolio: [
+                    { title: 'Zamonaviy gipsokarton shift va yoritish', img: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=500&q=80' }
+                ]
+            },
+            {
+                id: 12,
+                name: 'Farruhbek Saidov',
+                specialty: 'Payvandchi va metall ustasi',
+                district: 'Sergeli',
+                exp: 10,
+                rating: 4.8,
+                orders: 230,
+                priceNum: 130000,
+                priceText: "130 000 so'mdan",
+                photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80',
+                bio: 'Metall darvoza, panjara, tutqich va xo‘jalik konstruksiyalarini payvandlash hamda mustahkamlash ustasi.',
+                priceList: [
+                    { name: 'Payvandlash va ilgak tiklash', price: "130 000 so'm" },
+                    { name: 'Metall tutqich yoki kronshteyn', price: "170 000 so'm" },
+                    { name: 'Astar bo‘yoq bilan ishlov berish', price: "95 000 so'm" }
+                ],
+                portfolio: [
+                    { title: 'Metall konstruksiya va mustahkamlash', img: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=500&q=80' }
+                ]
+            }
+        ];
+
+        const reviewsData = [
+            {
+                name: 'Madina Rasulova',
+                district: 'Chilonzor',
+                service: 'Santexnika • Jamshid Karimov',
+                rating: 5.0,
+                comment: 'Oshxonadagi smesitel va quvur 40 daqiqada almashtirildi. Usta juda tartibli ishladi, QISH15 promokodi bilan 15% chegirma oldim.'
+            },
+            {
+                name: 'Sherzod Olimov',
+                district: 'Yunusobod',
+                service: 'Elektrika • Sardor Rahimov',
+                rating: 5.0,
+                comment: 'Kechqurun elektr shitida avtomat uzilib qolgan edi. Sardor aka tez kelib xavfsiz qilib ulab berdi, narxi ham oldindan aytilganidek bo‘ldi.'
+            },
+            {
+                name: 'Gulnora Azizova',
+                district: "Mirzo Ulug'bek",
+                service: 'Konditsioner • Dilshod Tursunov',
+                rating: 4.9,
+                comment: 'Konditsioner yaxshi sovutmayotgandi. Tozalash va freon quyishdan keyin xona darhol salqin bo‘ldi. Kafolat ham berildi.'
+            }
+        ];
+
+        const faqData = [
+            {
+                q: 'Ustalar ishiga rasmiy kafolat beriladimi?',
+                a: 'Ha, xizmat turiga qarab 6 oydan 2 yilgacha kafolat taqdim etiladi. Kafolat muddatida nosozlik qaytalansa, usta qayta ko‘rib chiqadi.'
+            },
+            {
+                q: 'Promokodlarni qanday qo‘llash mumkin?',
+                a: 'Chegirmalar bo‘limida yoki ustani tanlab "Buyurtma berish" oynasida USTA20, YANGI50, QISH15, VIP30, TOZA10 yoki USTA100 kodini kiriting va "Qo‘llash" tugmasini bosing.'
+            },
+            {
+                q: 'Buyurtma berishdan oldin taxminiy narxni bilish mumkinmi?',
+                a: 'Ha, har bir xizmat va ustaning profilida boshlang‘ich narx hamda asosiy ishlar ro‘yxati ko‘rsatilgan. Aniq hajm joyida ko‘rib chiqilgach kelishiladi.'
+            },
+            {
+                q: 'Shoshilinch holatlarda usta qancha vaqtda keladi?',
+                a: 'Suv oqishi yoki elektr uzilishi kabi shoshilinch holatlarda tumaningizga yaqin usta o‘rtacha 30–45 daqiqa ichida yo‘lga chiqadi.'
+            },
+            {
+                q: 'Gemini AI Maslahatchi qanday savollarga javob beradi?',
+                a: 'Pastki o‘ng burchakdagi Gemini AI oynasi uyingizdagi maishiy nosozlik sabablari, xavfsizlik choralari, taxminiy narxlar, usta tanlash va promokodlar bo‘yicha o‘zbek tilida yordam beradi.'
+            },
+            {
+                q: 'Usta sifatida UstaTop platformasiga qo‘shilish mumkinmi?',
+                a: 'Ha, Ro‘yxatdan o‘tish bo‘limida "Usta" rolini tanlab ariza qoldiring yoki Aloqa bo‘limi orqali biz bilan bog‘laning.'
+            }
+        ];
+
+        const districtCoverageMap = {
+            'Chilonzor': 'Janubiy punkt • O‘rtacha kelish: 30–40 daqiqa • Barcha 10 ta xizmat faol.',
+            'Yunusobod': 'Bosh markaz • O‘rtacha kelish: 25–35 daqiqa • Barcha yo‘nalishlar bo‘yicha navbatchi ustalar bor.',
+            "Mirzo Ulug'bek": 'Sharqiy punkt • O‘rtacha kelish: 30–45 daqiqa • Konditsioner, elektr va ta’mir ustalari faol.',
+            'Yakkasaroy': 'Markaziy punkt • O‘rtacha kelish: 25–40 daqiqa • Malyar, gipsokarton va santexnika xizmatlari mavjud.',
+            'Shayxontohur': 'Markaziy-g‘arbiy qamrov • O‘rtacha kelish: 30–45 daqiqa • Mebel, eshik va elektr xizmatlari ishlaydi.',
+            'Sergeli': 'Janubiy hudud • O‘rtacha kelish: 35–50 daqiqa • Maishiy texnika, payvandlash va santexnika xizmatlari faol.',
+            'Olmazor': 'Shimoliy-g‘arbiy hudud • O‘rtacha kelish: 30–45 daqiqa • Kafel, santexnika va elektr ustalari mavjud.',
+            'Yashnobod': 'Sharqiy-janubiy hudud • O‘rtacha kelish: 35–45 daqiqa • Eshik, qulf, elektr va ta’mir xizmatlari ishlaydi.'
+        };
+
+        // =========================================================
+        // NAVIGATION & MOBILE DRAWER
+        // =========================================================
+        function navigateTo(viewName) {
+            const views = document.querySelectorAll('.page-view');
+            views.forEach(sec => sec.classList.remove('active'));
+            const target = document.getElementById(`view-${viewName}`);
+            if (target) {
+                target.classList.add('active');
+            } else {
+                const homeSec = document.getElementById('view-home');
+                if (homeSec) homeSec.classList.add('active');
+            }
+
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                const isActive = btn.dataset.nav === viewName;
+                btn.classList.toggle('bg-[#1F2630]', isActive);
+                btn.classList.toggle('text-emerald-300', isActive && viewName !== 'chegirmalar');
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            refreshIcons();
+        }
+
+        function setMobileMenuState(open) {
+            const menu = document.getElementById('mobile-menu');
+            const toggleBtn = document.getElementById('mobile-menu-toggle-btn');
+            const icon = document.getElementById('mobile-menu-icon');
+            if (!menu) return;
+            menu.classList.toggle('hidden', !open);
+            if (toggleBtn) toggleBtn.setAttribute('aria-expanded', String(open));
+            if (icon) {
+                icon.setAttribute('data-lucide', open ? 'x' : 'menu');
+                refreshIcons();
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (!menu) return;
+            const willOpen = menu.classList.contains('hidden');
+            setMobileMenuState(willOpen);
+        }
+
+        function closeMobileMenu() {
+            setMobileMenuState(false);
+        }
+
+        // =========================================================
+        // RENDERERS: HOME, SERVICES, MASTERS, PROMOS, CONTACT & FAQ
+        // =========================================================
+        function renderHomeSections() {
+            const catGrid = document.getElementById('home-featured-categories');
+            if (catGrid) {
+                const featured = servicesData.slice(0, 4);
+                catGrid.innerHTML = featured.map(s => `
+                    <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between">
+                        <div>
+                            <div class="bg-[#1F2630] overflow-hidden">
+                                <img src="${s.image}" alt="${s.title}" data-fallback="https://placehold.co/600x360/161B22/10B981?text=UstaTop" onerror="handleImageFallback(this)" class="w-full h-36 object-cover">
+                            </div>
+                            <div class="p-4">
+                                <span class="text-xs font-semibold text-emerald-400">${s.warranty}</span>
+                                <h3 class="font-display font-bold text-base text-[#F0F6FC] mt-0.5">${s.title}</h3>
+                                <p class="text-xs text-[#9BA3B0] mt-1 line-clamp-2">${s.desc}</p>
+                            </div>
+                        </div>
+                        <div class="px-4 pb-4 pt-2 border-t border-[#30363D] flex items-center justify-between">
+                            <span class="text-xs font-bold text-amber-300">${s.price}</span>
+                            <button type="button" onclick="openServiceMasters('${s.specialtyFilter}')" class="text-xs font-bold text-emerald-400 hover:text-emerald-300">Usta topish →</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const popularGrid = document.getElementById('home-popular-masters');
+            if (popularGrid) {
+                const topMasters = mastersData.slice(0, 3);
+                popularGrid.innerHTML = topMasters.map(m => `
+                    <div class="glass-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+                        <div class="flex items-center gap-3.5">
+                            <img src="${m.photo}" alt="${m.name}" data-fallback="https://placehold.co/200x200/161B22/10B981?text=Usta" onerror="handleImageFallback(this)" class="w-16 h-16 rounded-2xl object-cover border border-emerald-500/35 shrink-0">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h3 class="font-display font-bold text-base text-[#F0F6FC]">${m.name}</h3>
+                                    <span class="px-2 py-0.5 rounded-md bg-amber-400/15 text-amber-300 text-xs font-bold">★ ${m.rating.toFixed(1)}</span>
+                                </div>
+                                <p class="text-sm font-medium text-emerald-400">${m.specialty}</p>
+                                <p class="text-xs text-[#9BA3B0]">${m.district} • ${m.exp} yil tajriba</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-[#9BA3B0] line-clamp-2">${m.bio}</p>
+                        <div class="pt-3 border-t border-[#30363D] flex items-center justify-between gap-2">
+                            <span class="text-sm font-bold text-[#F0F6FC]">${m.priceText}</span>
+                            <button type="button" onclick="openBookingModal(${m.id})" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#0D1117] text-xs font-bold transition-colors whitespace-nowrap">
+                                Buyurtma berish
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const reviewsGrid = document.getElementById('home-reviews-grid');
+            if (reviewsGrid) {
+                reviewsGrid.innerHTML = reviewsData.map(r => `
+                    <div class="glass-card rounded-2xl p-5 flex flex-col justify-between space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <h3 class="font-display font-bold text-base text-[#F0F6FC]">${r.name}</h3>
+                                <p class="text-xs text-[#9BA3B0]">${r.district} • ${r.service}</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-400/15 text-amber-300 text-xs font-bold shrink-0">★ ${r.rating.toFixed(1)}</span>
+                        </div>
+                        <p class="text-sm text-[#9BA3B0] leading-relaxed">“${r.comment}”</p>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function renderAllServicesPage(category = 'all') {
+            const grid = document.getElementById('all-services-grid');
+            const counter = document.getElementById('services-result-counter');
+            if (!grid) return;
+
+            const filtered = category === 'all'
+                ? servicesData
+                : servicesData.filter(s => s.category === category);
+
+            if (counter) {
+                counter.textContent = `${filtered.length} ta xizmat ko‘rsatilmoqda`;
+            }
+
+            grid.innerHTML = filtered.map(s => `
+                <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="overflow-hidden relative bg-[#1F2630]">
+                            <img src="${s.image}" alt="${s.title}" data-fallback="https://placehold.co/700x400/161B22/10B981?text=UstaTop" onerror="handleImageFallback(this)" class="card-photo">
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-[#0D1117]/90 text-emerald-300 border border-emerald-500/35 text-xs font-bold">${s.warranty}</span>
+                        </div>
+                        <div class="p-5 space-y-3">
+                            <div class="flex items-start justify-between gap-2">
+                                <h2 class="font-display font-bold text-[#F0F6FC] text-lg">${s.title}</h2>
+                                <span class="font-display font-extrabold text-sm text-emerald-400 shrink-0">${s.price}</span>
+                            </div>
+                            <p class="text-sm text-[#9BA3B0] leading-relaxed">${s.desc}</p>
+                            <div class="bg-[#1F2630] rounded-xl p-3 border border-[#30363D] space-y-1.5">
+                                <p class="text-xs font-bold text-[#F0F6FC]">Xizmat tarkibiga kiradi:</p>
+                                <ul class="text-xs text-[#9BA3B0] space-y-1 list-disc list-inside">
+                                    ${s.includes.map(item => `<li>${item}</li>`).join('')}
+                                </ul>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-4 text-xs text-[#9BA3B0] pt-1">
+                                <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-emerald-400"></i> Davomiyligi: ${s.duration}</span>
+                                <span class="flex items-center gap-1"><i data-lucide="navigation" class="w-3.5 h-3.5 text-amber-400"></i> Kelish: ${s.arrival}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-3 border-t border-[#30363D] flex items-center justify-between gap-3">
+                        <span class="text-xs text-[#9BA3B0]">Mutaxassis: <strong class="text-[#F0F6FC]">${s.specialtyFilter}</strong></span>
+                        <button type="button" onclick="openServiceMasters('${s.specialtyFilter}')" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#0D1117] font-bold text-sm transition-colors whitespace-nowrap">
+                            Usta tanlash
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            refreshIcons();
+        }
+
+        function filterServices(category, btnEl) {
+            document.querySelectorAll('.svc-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-emerald-500', 'text-[#0D1117]');
+                btn.classList.add('bg-[#1F2630]', 'border', 'border-[#30363D]', 'text-[#F0F6FC]');
+            });
+            const activeBtn = btnEl || document.querySelector(`.svc-filter-btn[data-cat="${category}"]`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-[#1F2630]', 'border', 'border-[#30363D]', 'text-[#F0F6FC]');
+                activeBtn.classList.add('bg-emerald-500', 'text-[#0D1117]');
+            }
+            renderAllServicesPage(category);
+        }
+
+        function resetServiceFilters() {
+            filterServices('all', document.querySelector('.svc-filter-btn[data-cat="all"]'));
+        }
+
+        function openServiceMasters(specialty) {
+            navigateTo('ustalar');
+            const select = document.getElementById('masters-specialty-select');
+            if (select) {
+                select.value = specialty;
+                applyMasterFilters();
+            }
+        }
+
+        function renderMastersList(list) {
+            const grid = document.getElementById('all-masters-grid');
+            const emptyState = document.getElementById('masters-empty-state');
+            const counter = document.getElementById('masters-result-counter');
+            if (!grid) return;
+
+            if (counter) {
+                counter.textContent = `${list.length} nafar usta topildi`;
+            }
+
+            if (!list.length) {
+                grid.innerHTML = '';
+                if (emptyState) emptyState.classList.remove('hidden');
+                refreshIcons();
+                return;
+            }
+
+            if (emptyState) emptyState.classList.add('hidden');
+            grid.innerHTML = list.map(m => `
+                <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="overflow-hidden relative bg-[#1F2630]">
+                            <img src="${m.photo}" alt="${m.name}" data-fallback="https://placehold.co/600x400/161B22/10B981?text=Usta" onerror="handleImageFallback(this)" class="card-photo">
+                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-[#0D1117]/90 text-amber-300 border border-amber-400/40 text-xs font-extrabold">
+                                ★ ${m.rating.toFixed(1)}
+                            </span>
+                        </div>
+                        <div class="p-5 space-y-2.5">
+                            <div class="flex items-start justify-between gap-2">
+                                <h2 class="font-display font-bold text-[#F0F6FC] text-lg">${m.name}</h2>
+                                <span class="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-lg border border-emerald-500/25 shrink-0">${m.specialty}</span>
+                            </div>
+                            <p class="text-xs text-[#9BA3B0] flex items-center gap-1">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-emerald-400"></i> ${m.district} • ${m.exp} yil tajriba
+                            </p>
+                            <p class="text-sm text-[#9BA3B0] leading-relaxed line-clamp-2">${m.bio}</p>
+                            <div class="flex items-center justify-between text-xs text-[#9BA3B0] bg-[#1F2630] px-3.5 py-2.5 rounded-xl border border-[#30363D]">
+                                <span>Ishlar: <strong class="text-[#F0F6FC]">${m.orders}+</strong></span>
+                                <span>Narx: <strong class="text-emerald-400">${m.priceText}</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-3 border-t border-[#30363D] grid grid-cols-2 gap-2.5">
+                        <button type="button" onclick="openProfileModal(${m.id})" class="py-2.5 rounded-xl bg-[#1F2630] hover:bg-[#28313E] border border-[#30363D] text-[#F0F6FC] text-xs font-bold transition-colors">
+                            Portfolio & Narx
+                        </button>
+                        <button type="button" onclick="openBookingModal(${m.id})" class="py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#0D1117] text-xs font-extrabold transition-all">
+                            Buyurtma berish
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            refreshIcons();
+        }
+
+        function applyMasterFilters() {
+            const q = (document.getElementById('masters-search-input')?.value || '').trim().toLowerCase();
+            const spec = document.getElementById('masters-specialty-select')?.value || '';
+            const dist = document.getElementById('masters-district-select')?.value || '';
+            const minRating = parseFloat(document.getElementById('masters-rating-select')?.value || '0') || 0;
+            const sort = document.getElementById('masters-sort-select')?.value || 'rating';
+
+            const result = mastersData.filter(m => {
+                const matchQuery = !q ||
+                    m.name.toLowerCase().includes(q) ||
+                    m.specialty.toLowerCase().includes(q) ||
+                    m.district.toLowerCase().includes(q) ||
+                    m.bio.toLowerCase().includes(q);
+                const matchSpec = !spec || m.specialty === spec;
+                const matchDist = !dist || m.district === dist;
+                const matchRating = m.rating >= minRating;
+                return matchQuery && matchSpec && matchDist && matchRating;
+            });
+
+            if (sort === 'rating') result.sort((a, b) => b.rating - a.rating || b.orders - a.orders);
+            if (sort === 'price-asc') result.sort((a, b) => a.priceNum - b.priceNum);
+            if (sort === 'price-desc') result.sort((a, b) => b.priceNum - a.priceNum);
+            if (sort === 'exp') result.sort((a, b) => b.exp - a.exp);
+
+            renderMastersList(result);
+        }
+
+        function resetMasterFilters() {
+            const searchEl = document.getElementById('masters-search-input');
+            const specEl = document.getElementById('masters-specialty-select');
+            const distEl = document.getElementById('masters-district-select');
+            const ratingEl = document.getElementById('masters-rating-select');
+            const sortEl = document.getElementById('masters-sort-select');
+
+            if (searchEl) searchEl.value = '';
+            if (specEl) specEl.value = '';
+            if (distEl) distEl.value = '';
+            if (ratingEl) ratingEl.value = '0';
+            if (sortEl) sortEl.value = 'rating';
+            applyMasterFilters();
+        }
+
+        function handleHomeSearchKeydown(event) {
+            if (event && event.key === 'Enter') {
+                event.preventDefault();
+                executeHomeSearch();
+            }
+        }
+
+        function executeHomeSearch() {
+            const q = document.getElementById('home-search-input')?.value || '';
+            const dist = document.getElementById('home-district-select')?.value || '';
+            navigateTo('ustalar');
+            resetMasterFilters();
+            const searchEl = document.getElementById('masters-search-input');
+            const distEl = document.getElementById('masters-district-select');
+            if (searchEl) searchEl.value = q;
+            if (distEl) distEl.value = dist;
+            applyMasterFilters();
+        }
+
+        // =========================================================
+        // PROMOS RENDERING, CALCULATOR & COPY
+        // =========================================================
+        let preselectedPromoCode = '';
+
+        function renderPromosPage() {
+            const grid = document.getElementById('all-promos-page-grid');
+            if (!grid) return;
+
+            grid.innerHTML = promoCodesData.map(p => `
+                <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-xl bg-amber-400/15 border border-amber-400/35 text-amber-300 font-display font-extrabold text-xs">
+                                ${p.badge}
+                            </span>
+                            <div class="flex items-center gap-1.5 bg-[#1F2630] px-3 py-1 rounded-xl border border-dashed border-emerald-500/45">
+                                <span class="text-xs text-[#9BA3B0]">Kod:</span>
+                                <span class="font-mono font-extrabold text-emerald-300 text-sm tracking-wider">${p.code}</span>
+                            </div>
+                        </div>
+                        <h3 class="font-display text-base font-bold text-[#F0F6FC]">${p.title}</h3>
+                        <p class="text-sm text-[#9BA3B0] mt-1.5 leading-relaxed">${p.desc}</p>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-[#30363D] space-y-2.5">
+                        <span class="text-xs text-[#9BA3B0] flex items-center gap-1.5">
+                            <i data-lucide="calendar-clock" class="w-3.5 h-3.5 text-amber-400"></i> ${p.expiry}
+                        </span>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="copyPromoCode('${p.code}')" class="flex-1 py-2 px-3 rounded-xl bg-[#1F2630] hover:bg-[#28313E] text-[#F0F6FC] text-xs font-bold border border-[#30363D] flex items-center justify-center gap-1.5 transition-colors">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Nusxalash
+                            </button>
+                            <button type="button" onclick="usePromoDirectly('${p.code}')" class="flex-1 py-2 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#0D1117] text-xs font-bold text-center transition-all">
+                                Ustaga qo‘llash
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            refreshIcons();
+        }
+
+        function copyPromoCode(code) {
+            const tempInput = document.createElement('input');
+            tempInput.value = code;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+            } catch (e) {
+                // Fallback ignored cleanly
+            }
+            document.body.removeChild(tempInput);
+            showToast('Promokod nusxalandi!', `"${code}" promokodi nusxalandi. Buyurtma oynasida qo‘llashingiz mumkin.`);
+        }
+
+        function usePromoDirectly(code) {
+            preselectedPromoCode = code;
+            copyPromoCode(code);
+            navigateTo('ustalar');
+        }
+
+        function calculatePromoDiscount() {
+            const amountInput = document.getElementById('calc-amount-input');
+            const selectEl = document.getElementById('calc-promo-select');
+            const discountEl = document.getElementById('calc-discount-label');
+            const finalEl = document.getElementById('calc-final-label');
+            const noteEl = document.getElementById('calc-note-text');
+            if (!amountInput || !selectEl || !discountEl || !finalEl || !noteEl) return;
+
+            const baseAmount = safeNumber(amountInput.value);
+            const code = selectEl.value;
+            const promo = promoCodesData.find(p => p.code === code);
+            if (!promo) return;
+
+            if (promo.minOrder > 0 && baseAmount < promo.minOrder) {
+                discountEl.textContent = formatSum(0);
+                finalEl.textContent = formatSum(baseAmount);
+                noteEl.textContent = `"${promo.code}" promokodi kamida ${formatSum(promo.minOrder)} lik buyurtmalar uchun amal qiladi.`;
+                noteEl.className = 'text-sm text-amber-400 mt-3 font-medium';
+                return;
+            }
+
+            let discount = 0;
+            if (promo.type === 'percent') {
+                discount = Math.round((baseAmount * promo.value) / 100);
+            } else {
+                discount = Math.min(baseAmount, promo.value);
+            }
+
+            const finalAmount = Math.max(0, baseAmount - discount);
+            discountEl.textContent = `-${formatSum(discount)}`;
+            finalEl.textContent = formatSum(finalAmount);
+            noteEl.textContent = `"${promo.code}" qo‘llandi: siz ${formatSum(discount)} tejaysiz, yakuniy summa ${formatSum(finalAmount)}.`;
+            noteEl.className = 'text-sm text-emerald-400 mt-3 font-medium';
+        }
+
+        // =========================================================
+        // MODALS: PROFILE & BOOKING + PROMO CALCULATOR
+        // =========================================================
+        let currentBookingMaster = null;
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) modal.classList.remove('open');
+        }
+
+        function handleBackdropClick(event, modalId) {
+            if (event && event.target && event.target.id === modalId) {
+                closeModal(modalId);
+            }
+        }
+
+        function openProfileModal(masterId) {
+            const m = mastersData.find(item => item.id === masterId);
+            if (!m) return;
+
+            const imgEl = document.getElementById('prof-modal-img');
+            imgEl.dataset.fallbackApplied = 'false';
+            imgEl.src = m.photo;
+            document.getElementById('prof-modal-name').textContent = m.name;
+            document.getElementById('prof-modal-rating').textContent = `★ ${m.rating.toFixed(1)} (${m.orders}+ ish)`;
+            document.getElementById('prof-modal-meta').textContent = `${m.specialty} • ${m.district} tumani • ${m.exp} yil tajriba`;
+            document.getElementById('prof-modal-bio').textContent = m.bio;
+            document.getElementById('prof-modal-price').textContent = m.priceText;
+
+            document.getElementById('prof-modal-pricelist').innerHTML = (m.priceList || []).map(item => `
+                <div class="p-3 rounded-xl bg-[#1F2630] border border-[#30363D] flex items-center justify-between gap-2 text-xs">
+                    <span class="text-[#F0F6FC] font-medium">${item.name}</span>
+                    <span class="text-emerald-400 font-bold shrink-0">${item.price}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('prof-modal-portfolio').innerHTML = m.portfolio.map(item => `
+                <div class="rounded-2xl overflow-hidden bg-[#1F2630] border border-[#30363D]">
+                    <img src="${item.img}" alt="${item.title}" data-fallback="https://placehold.co/600x360/161B22/10B981?text=Portfolio" onerror="handleImageFallback(this)" class="modal-photo">
+                    <p class="p-3 text-xs font-medium text-[#F0F6FC]">${item.title}</p>
+                </div>
+            `).join('');
+
+            const bookBtn = document.getElementById('prof-modal-book-btn');
+            bookBtn.onclick = () => {
+                closeModal('profile-modal');
+                openBookingModal(m.id);
+            };
+
+            document.getElementById('profile-modal').classList.add('open');
+            refreshIcons();
+        }
+
+        function openBookingModal(masterId) {
+            const m = mastersData.find(item => item.id === masterId);
+            if (!m) return;
+
+            currentBookingMaster = m;
+            const imgEl = document.getElementById('book-modal-img');
+            imgEl.dataset.fallbackApplied = 'false';
+            imgEl.src = m.photo;
+            document.getElementById('book-modal-name').textContent = m.name;
+            document.getElementById('book-modal-meta').textContent = `${m.specialty} • ${m.district} • ${m.priceText}`;
+
+            const promoInput = document.getElementById('booking-promo-input');
+            const feedback = document.getElementById('booking-promo-feedback');
+            const discountRow = document.getElementById('book-discount-row');
+
+            promoInput.value = preselectedPromoCode || '';
+            feedback.classList.add('hidden');
+            discountRow.classList.add('hidden');
+            discountRow.classList.remove('flex');
+
+            const basePrice = safeNumber(m.priceNum);
+            document.getElementById('book-base-price').textContent = formatSum(basePrice);
+            document.getElementById('book-final-price').textContent = formatSum(basePrice);
+
+            document.getElementById('booking-modal').classList.add('open');
+            refreshIcons();
+
+            if (preselectedPromoCode) {
+                applyBookingPromo();
+                preselectedPromoCode = '';
+            }
+        }
+
+        function quickFillPromo(code) {
+            const input = document.getElementById('booking-promo-input');
+            if (input) {
+                input.value = code;
+                applyBookingPromo();
+            }
+        }
+
+        function syncBookingPromoLive() {
+            const rawCode = (document.getElementById('booking-promo-input')?.value || '').trim().toUpperCase();
+            if (!rawCode) {
+                const feedback = document.getElementById('booking-promo-feedback');
+                const discountRow = document.getElementById('book-discount-row');
+                if (feedback) feedback.classList.add('hidden');
+                if (discountRow) {
+                    discountRow.classList.add('hidden');
+                    discountRow.classList.remove('flex');
+                }
+                if (currentBookingMaster) {
+                    document.getElementById('book-final-price').textContent = formatSum(currentBookingMaster.priceNum);
+                }
+            }
+        }
+
+        function applyBookingPromo() {
+            if (!currentBookingMaster) return;
+            const inputEl = document.getElementById('booking-promo-input');
+            const feedback = document.getElementById('booking-promo-feedback');
+            const discountRow = document.getElementById('book-discount-row');
+            const basePrice = safeNumber(currentBookingMaster.priceNum);
+
+            const rawCode = (inputEl?.value || '').trim().toUpperCase();
+            feedback.classList.remove('hidden', 'text-emerald-400', 'text-rose-400', 'text-amber-400');
+            discountRow.classList.add('hidden');
+            discountRow.classList.remove('flex');
+            document.getElementById('book-final-price').textContent = formatSum(basePrice);
+
+            if (!rawCode) {
+                feedback.textContent = 'Promokod kiritilmadi — standart narx hisoblandi.';
+                feedback.classList.add('text-amber-400');
+                return;
+            }
+
+            const promo = promoCodesData.find(p => p.code === rawCode);
+            if (!promo) {
+                feedback.textContent = `"${rawCode}" promokodi topilmadi. Masalan: USTA20, YANGI50, QISH15, VIP30.`;
+                feedback.classList.add('text-rose-400');
+                return;
+            }
+
+            if (promo.minOrder > 0 && basePrice < promo.minOrder) {
+                feedback.textContent = `"${promo.code}" kamida ${formatSum(promo.minOrder)} lik summalar uchun amal qiladi.`;
+                feedback.classList.add('text-amber-400');
+                return;
+            }
+
+            let discountAmount = 0;
+            if (promo.type === 'percent') {
+                discountAmount = Math.round((basePrice * promo.value) / 100);
+            } else {
+                discountAmount = Math.min(basePrice, promo.value);
+            }
+
+            const finalPrice = Math.max(0, basePrice - discountAmount);
+
+            document.getElementById('book-applied-code').textContent = promo.code;
+            document.getElementById('book-discount-amount').textContent = `-${formatSum(discountAmount)}`;
+            document.getElementById('book-final-price').textContent = formatSum(finalPrice);
+
+            discountRow.classList.remove('hidden');
+            discountRow.classList.add('flex');
+
+            feedback.textContent = `"${promo.code}" qo‘llandi! Siz ${formatSum(discountAmount)} tejadingiz.`;
+            feedback.classList.add('text-emerald-400');
+        }
+
+        // =========================================================
+        // CONTACT FAQ, COVERAGE & FORMS
+        // =========================================================
+        function renderFaqAndCoverage() {
+            const faqList = document.getElementById('faq-accordion-list');
+            if (faqList) {
+                faqList.innerHTML = faqData.map((item, idx) => `
+                    <div class="rounded-2xl bg-[#1F2630] border border-[#30363D] overflow-hidden">
+                        <button type="button" onclick="toggleFaqItem(${idx})" class="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 text-sm font-bold text-[#F0F6FC] hover:bg-[#28313E] transition-colors">
+                            <span>${idx + 1}. ${item.q}</span>
+                            <i data-lucide="chevron-down" id="faq-icon-${idx}" class="w-4 h-4 text-emerald-400 shrink-0 transition-transform"></i>
+                        </button>
+                        <div id="faq-body-${idx}" class="hidden px-4 pb-3.5 text-sm text-[#9BA3B0] leading-relaxed border-t border-[#30363D]/60 pt-2.5">
+                            ${item.a}
+                        </div>
+                    </div>
+                `).join('');
+            }
+            updateDistrictCoverage();
+            refreshIcons();
+        }
+
+        function toggleFaqItem(index) {
+            const body = document.getElementById(`faq-body-${index}`);
+            const icon = document.getElementById(`faq-icon-${index}`);
+            if (!body) return;
+            const isHiddenNow = body.classList.toggle('hidden');
+            if (icon) {
+                icon.style.transform = isHiddenNow ? 'rotate(0deg)' : 'rotate(180deg)';
+            }
+        }
+
+        function updateDistrictCoverage() {
+            const select = document.getElementById('coverage-district-select');
+            const infoBox = document.getElementById('district-coverage-info');
+            if (!select || !infoBox) return;
+            const d = select.value;
+            infoBox.innerHTML = `<p class="font-semibold text-emerald-300">${d} tumani</p><p>${districtCoverageMap[d] || 'Xizmat faol.'}</p>`;
+        }
+
+        let toastTimer = null;
+        function showToast(title, message) {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-msg').textContent = message;
+            toast.classList.remove('translate-y-28', 'opacity-0');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-28', 'opacity-0');
+            }, 4000);
+        }
+
+        document.getElementById('booking-submit-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const clientName = document.getElementById('book-client-name').value.trim();
+            const clientPhone = document.getElementById('book-client-phone').value.trim();
+            const clientAddress = document.getElementById('book-client-address').value.trim();
+            const workDesc = document.getElementById('book-work-desc').value.trim();
+
+            if (!clientName || clientPhone.length < 7 || !clientAddress || !workDesc) {
+                showToast('Ma’lumotlarni tekshiring', 'Iltimos, ism, telefon, manzil va ish tavsifini to‘liq kiriting.');
+                return;
+            }
+
+            applyBookingPromo();
+            const finalText = document.getElementById('book-final-price').textContent;
+            const masterName = currentBookingMaster ? currentBookingMaster.name : 'Usta';
+            const orderCode = 'UT-' + Math.floor(1000 + Math.random() * 9000);
+
+            closeModal('booking-modal');
+            e.target.reset();
+            showToast(`Buyurtma #${orderCode} rasmiylashtirildi`, `${clientName}, ${masterName} ga buyurtma yuborildi. Yakuniy summa: ${finalText}.`);
+        });
+
+        document.getElementById('contact-page-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('contact-name').value.trim();
+            const phone = document.getElementById('contact-phone').value.trim();
+            const topic = document.getElementById('contact-topic').value;
+            const message = document.getElementById('contact-message').value.trim();
+
+            if (!name || phone.length < 7 || !message) {
+                showToast('Maydonlarni to‘ldiring', 'Ism, telefon raqam va xabar matnini kiriting.');
+                return;
+            }
+
+            const box = document.getElementById('contact-confirmation-box');
+            box.classList.remove('hidden');
+            box.innerHTML = `<strong>Murojaatingiz qabul qilindi!</strong> Hurmatli ${name}, "${topic}" mavzusidagi xabaringiz (${phone}) yuborildi. Operatorimiz tez orada bog‘lanadi.`;
+            e.target.reset();
+            showToast('Xabar yuborildi', 'Murojaatingiz muvaffaqiyatli qabul qilindi.');
+        });
+
+        document.getElementById('login-page-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const identity = document.getElementById('login-identity').value.trim();
+            const password = document.getElementById('login-password').value;
+            if (!identity || password.length < 4) {
+                showToast('Xato', 'Telefon/email va parolni to‘g‘ri kiriting.');
+                return;
+            }
+            const statusBox = document.getElementById('login-status-box');
+            statusBox.classList.remove('hidden');
+            statusBox.innerHTML = `<strong>Xush kelibsiz!</strong> ${identity} hisobiga muvaffaqiyatli kirildi.`;
+            e.target.reset();
+            showToast('Kirish muvaffaqiyatli', `${identity} sifatida tizimga kirdingiz.`);
+        });
+
+        document.getElementById('register-page-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const role = document.getElementById('reg-role').value;
+            const fullName = document.getElementById('reg-fullname').value.trim();
+            const phone = document.getElementById('reg-phone').value.trim();
+            const password = document.getElementById('reg-password').value;
+
+            if (!fullName || phone.length < 7 || password.length < 6) {
+                showToast('Ma’lumotlar to‘liq emas', 'Ism, telefon va kamida 6 belgili parol kiriting.');
+                return;
+            }
+
+            const statusBox = document.getElementById('register-status-box');
+            statusBox.classList.remove('hidden');
+            statusBox.innerHTML = `<strong>Profil yaratildi!</strong> ${fullName} (${role}) — ${phone} raqami bilan ro‘yxatdan o‘tdingiz.`;
+            e.target.reset();
+            showToast("Ro'yxatdan o'tildi", `${fullName} (${role}) profili tayyor.`);
+        });
+
+        // =========================================================
+        // FLOATING BOTTOM-RIGHT GEMINI AI DRAWER & ASSISTANT
+        // =========================================================
+        const AI_STORAGE_KEY = 'ustatop_gemini_api_key_v1';
+        const aiChatHistory = [];
+        let customGeminiApiKey = '';
+
+        function loadStoredApiKey() {
+            try {
+                const saved = localStorage.getItem(AI_STORAGE_KEY) || '';
+                customGeminiApiKey = saved.trim();
+                const inputEl = document.getElementById('ai-drawer-key-input');
+                if (inputEl && customGeminiApiKey) inputEl.value = customGeminiApiKey;
+            } catch (err) {
+                customGeminiApiKey = '';
+            }
+            updateAIModeBadge();
+        }
+
+        function updateAIModeBadge() {
+            const label = document.getElementById('ai-drawer-mode-label');
+            if (!label) return;
+            if (customGeminiApiKey) {
+                label.textContent = 'Gemini 2.5 Flash API faol';
+                label.className = 'text-[11px] text-emerald-400 truncate';
+            } else {
+                label.textContent = 'Aqlli maslahatchi faol';
+                label.className = 'text-[11px] text-amber-400 truncate';
+            }
+        }
+
+        function openAIDrawer() {
+            const panel = document.getElementById('ai-drawer-panel');
+            if (panel) {
+                panel.classList.add('open');
+                refreshIcons();
+                const input = document.getElementById('ai-drawer-input');
+                if (input) setTimeout(() => input.focus(), 120);
+            }
+        }
+
+        function closeAIDrawer() {
+            const panel = document.getElementById('ai-drawer-panel');
+            if (panel) panel.classList.remove('open');
+        }
+
+        function toggleAIDrawer() {
+            const panel = document.getElementById('ai-drawer-panel');
+            if (!panel) return;
+            if (panel.classList.contains('open')) {
+                closeAIDrawer();
+            } else {
+                openAIDrawer();
+            }
+        }
+
+        function toggleAIDrawerSettings() {
+            const settings = document.getElementById('ai-drawer-settings');
+            if (settings) settings.classList.toggle('hidden');
+        }
+
+        function saveAIDrawerKey() {
+            const inputEl = document.getElementById('ai-drawer-key-input');
+            const key = (inputEl?.value || '').trim();
+            customGeminiApiKey = key;
+            try {
+                if (key) {
+                    localStorage.setItem(AI_STORAGE_KEY, key);
+                } else {
+                    localStorage.removeItem(AI_STORAGE_KEY);
+                }
+            } catch (err) {
+                // Storage blocked fallback
+            }
+            updateAIModeBadge();
+            showToast(
+                key ? 'API kalit saqlandi' : 'Standart rejim',
+                key ? 'Gemini 2.5 Flash ulandi.' : 'Mahalliy aqlli maslahatchi faol.'
+            );
+        }
+
+        function clearAIDrawerKey() {
+            customGeminiApiKey = '';
+            const inputEl = document.getElementById('ai-drawer-key-input');
+            if (inputEl) inputEl.value = '';
+            try {
+                localStorage.removeItem(AI_STORAGE_KEY);
+            } catch (err) {
+                // Storage blocked fallback
+            }
+            updateAIModeBadge();
+            showToast('Kalit tozalandi', 'Mahalliy aqlli maslahatchi faollashtirildi.');
+        }
+
+        function initWelcomeAIMessage() {
+            const container = document.getElementById('ai-drawer-messages');
+            if (!container) return;
+            container.innerHTML = '';
+            appendChatMessage(
+                'ai',
+                'Assalomu alaykum! Men **UstaTop Gemini AI** yordamchisiman. Santexnika, elektr, konditsioner, mebel, narxlar yoki **USTA20**, **YANGI50**, **QISH15**, **VIP30** promokodlari bo‘yicha yordam beraman.'
+            );
+        }
+
+        function clearAIChatHistory() {
+            aiChatHistory.length = 0;
+            initWelcomeAIMessage();
+            showToast('Chat tozalandi', 'Suhbat tarixi yangilandi.');
+        }
+
+        function sendQuickAIPrompt(promptText) {
+            openAIDrawer();
+            const inputEl = document.getElementById('ai-drawer-input');
+            const formEl = document.getElementById('ai-drawer-form');
+            if (inputEl && formEl) {
+                inputEl.value = promptText;
+                formEl.dispatchEvent(new Event('submit'));
+            }
+        }
+
+        function appendChatMessage(sender, text) {
+            const container = document.getElementById('ai-drawer-messages');
+            if (!container) return;
+            const wrapper = document.createElement('div');
+
+            const formattedText = String(text || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/\*\*(.*?)\*\*/g, '<strong class="text-emerald-300 font-semibold">$1</strong>')
+                .replace(/\n/g, '<br>');
+
+            if (sender === 'user') {
+                wrapper.className = 'flex justify-end';
+                wrapper.innerHTML = `
+                    <div class="bg-emerald-500 text-[#0D1117] font-semibold rounded-2xl rounded-tr-none px-3.5 py-2 text-sm max-w-[85%]">
+                        ${formattedText}
+                    </div>
+                `;
+            } else {
+                wrapper.className = 'flex items-start gap-2';
+                wrapper.innerHTML = `
+                    <div class="w-7 h-7 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    </div>
+                    <div class="bg-[#1F2630] border border-[#30363D] rounded-2xl rounded-tl-none px-3.5 py-2.5 text-sm text-[#F0F6FC] leading-relaxed max-w-[88%]">
+                        ${formattedText}
+                    </div>
+                `;
+            }
+
+            container.appendChild(wrapper);
+            container.scrollTop = container.scrollHeight;
+            refreshIcons();
+        }
+
+        function showTypingIndicator() {
+            const container = document.getElementById('ai-drawer-messages');
+            if (!container) return;
+            removeTypingIndicator();
+            const el = document.createElement('div');
+            el.id = 'ai-typing-indicator';
+            el.className = 'flex items-start gap-2';
+            el.innerHTML = `
+                <div class="w-7 h-7 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                </div>
+                <div class="bg-[#1F2630] border border-[#30363D] rounded-2xl rounded-tl-none px-3.5 py-2.5 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 typing-dot"></span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 typing-dot"></span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 typing-dot"></span>
+                </div>
+            `;
+            container.appendChild(el);
+            container.scrollTop = container.scrollHeight;
+            refreshIcons();
+        }
+
+        function removeTypingIndicator() {
+            const el = document.getElementById('ai-typing-indicator');
+            if (el) el.remove();
+        }
+
+        function buildSmartLocalReply(msg) {
+            const q = msg.toLowerCase();
+
+            if (q.includes('promo') || q.includes('chegirma') || q.includes('kod') || q.includes('aksiya')) {
+                return `UstaTop'da 6 ta faol promokod mavjud:\n• **USTA20** — Birinchi buyurtmaga **20% chegirma**\n• **YANGI50** — 200 000 so‘mdan oshiq ishlarga **50 000 so‘m** chegirma\n• **QISH15** — Santexnika va isitishga **15% chegirma**\n• **VIP30** — Kompleks ishlarga **30% chegirma**\n• **TOZA10** — Konditsioner va profilaktikaga **10% chegirma**\n• **USTA100** — 400 000 so‘mdan oshiq ishlarga **100 000 so‘m** chegirma`;
+            }
+            if (q.includes('kran') || q.includes('suv') || q.includes('santex') || q.includes('quvur') || q.includes('tomchi')) {
+                return `Kran tomchilashining asosiy sababi — ichki prokladka yoki kartrijning eskirishi.\n1. Agar suv kuchli oqsa, kranni yoping yoki umumiy suv jo‘mragini tekshiring.\n2. Tavsiya etiladigan usta: **Jamshid Karimov** (Chilonzor, ★ 4.9, **80 000 so'mdan**).\n3. **QISH15** (15%) yoki **USTA20** (20%) promokodidan foydalanishingiz mumkin.`;
+            }
+            if (q.includes('konditsioner') || q.includes('sovut') || q.includes('freon')) {
+                return `Konditsioner yaxshi sovutmasligining sababi ko‘pincha filtrlar changlanishi, tashqi blok kirlanishi yoki freon kamayishidir.\n• Filtrni tozalang va tashqi blok atrofida havo aylanishini tekshiring.\n• Tavsiya etiladigan usta: **Dilshod Tursunov** (Mirzo Ulug'bek, ★ 4.9, **120 000 so'mdan**).`;
+            }
+            if (q.includes('elektrik') || q.includes('tok') || q.includes('rozetka') || q.includes('sim') || q.includes('svet')) {
+                return `Elektr nosozliklarida avval xavfsizlikni saqlang: kuygan rozetka yoki avtomatga ho‘l qo‘l bilan tegmang.\n• Tavsiya etiladigan usta: **Sardor Rahimov** (Yunusobod, ★ 5.0, **70 000 so'mdan**).\n• **USTA20** promokodi bilan buyurtmada 20% chegirma olishingiz mumkin.`;
+            }
+            if (q.includes('narx') || q.includes('qancha') || q.includes('summa')) {
+                return `Xizmatlarimiz boshlang‘ich narxlari:\n• Elektrika: **70 000 so'mdan**\n• Santexnika: **80 000 so'mdan**\n• Eshik va qulf: **85 000 so'mdan**\n• Maishiy texnika va bo‘yoq: **90 000 so'mdan**\n• Mebel yig‘ish: **100 000 so'mdan**\n• Gipsokarton: **110 000 so'mdan**\n• Konditsioner: **120 000 so'mdan**\n• Kafel terish: **140 000 so'm/m²**`;
+            }
+
+            return `Savolingiz bo‘yicha **Ustalar** bo‘limidan mos mutaxassisni tanlashingiz yoki **+998 (71) 200-44-55** raqamiga murojaat qilishingiz mumkin. Buyurtmada **USTA20** promokodini qo‘llashni unutmang!`;
+        }
+
+        async function callGeminiAssistant(userMessage) {
+            const systemInstruction = `Sen "UstaTop" (Toshkent shahridagi malakali maishiy va ta'mirlash ustalari platformasi) ning AI Maslahatchisisan. Savollarga tabiiy o‘zbek tilida, aniq va foydali javob ber. Faol promokodlar: USTA20 (20%), YANGI50 (50 000 so'm), QISH15 (15%), VIP30 (30%), TOZA10 (10%), USTA100 (100 000 so'm). Ustalar: Jamshid Karimov (Santexnik, 80 000 so'm), Sardor Rahimov (Elektrik, 70 000 so'm), Dilshod Tursunov (Konditsioner, 120 000 so'm).`;
+
+            aiChatHistory.push({ role: 'user', parts: [{ text: userMessage }] });
+
+            if (!customGeminiApiKey) {
+                await new Promise(res => setTimeout(res, 300));
+                const localReply = buildSmartLocalReply(userMessage);
+                aiChatHistory.push({ role: 'model', parts: [{ text: localReply }] });
+                return localReply;
+            }
+
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(customGeminiApiKey)}`;
+            const payload = {
+                contents: aiChatHistory,
+                systemInstruction: {
+                    parts: [{ text: systemInstruction }]
+                }
+            };
+
+            const delays = [700, 1400];
+            for (let attempt = 0; attempt <= delays.length; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    const replyText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (replyText) {
+                        aiChatHistory.push({ role: 'model', parts: [{ text: replyText }] });
+                        return replyText;
+                    }
+                    throw new Error('Empty response');
+                } catch (err) {
+                    if (attempt < delays.length) {
+                        await new Promise(res => setTimeout(res, delays[attempt]));
+                    } else {
+                        const fallback = buildSmartLocalReply(userMessage);
+                        return `${fallback}\n\n*(API ulanishida vaqtinchalik uzilish kuzatildi, mahalliy maslahat ko‘rsatildi.)*`;
+                    }
+                }
+            }
+        }
+
+        document.getElementById('ai-drawer-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const input = document.getElementById('ai-drawer-input');
+            const sendBtn = document.getElementById('ai-drawer-send-btn');
+            const text = (input?.value || '').trim();
+            if (!text) return;
+
+            input.value = '';
+            input.disabled = true;
+            sendBtn.disabled = true;
+
+            appendChatMessage('user', text);
+            showTypingIndicator();
+
+            try {
+                const reply = await callGeminiAssistant(text);
+                removeTypingIndicator();
+                appendChatMessage('ai', reply);
+            } catch (err) {
+                removeTypingIndicator();
+                appendChatMessage('ai', buildSmartLocalReply(text));
+            } finally {
+                input.disabled = false;
+                sendBtn.disabled = false;
+                input.focus();
+            }
+        });
+
+        // Escape closes open modals, mobile menu, and floating AI drawer cleanly
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                closeModal('profile-modal');
+                closeModal('booking-modal');
+                closeAIDrawer();
+                closeMobileMenu();
+            }
+        });
+
+        // Initial Render
+        renderHomeSections();
+        renderAllServicesPage();
+        renderPromosPage();
+        calculatePromoDiscount();
+        renderMastersList(mastersData);
+        renderFaqAndCoverage();
+        loadStoredApiKey();
+        initWelcomeAIMessage();
+        refreshIcons();
+
+
+const authOverlay = document.getElementById("authOverlay");
+const authBox = document.querySelector(".auth-box");
+
+const authForm = document.getElementById("authForm");
+const authTitle = document.getElementById("authTitle");
+const authDesc = document.getElementById("authDesc");
+const authSubmit = document.getElementById("authSubmit");
+const authSwitch = document.getElementById("authSwitch");
+const authSwitchText = document.getElementById("authSwitchText");
+const authMessage = document.getElementById("authMessage");
+
+const authName = document.getElementById("authName");
+const authEmail = document.getElementById("authEmail");
+const authPassword = document.getElementById("authPassword");
+
+let registerMode = false;
+
+function openAuth() {
+    authOverlay.classList.add("show");
+}
+
+function closeAuth() {
+    authOverlay.classList.remove("show");
+}
+
+document.getElementById("closeAuth").addEventListener("click", closeAuth);
+
+authOverlay.addEventListener("click", e => {
+    if (e.target === authOverlay) closeAuth();
+});
+
+authSwitch.addEventListener("click", () => {
+    registerMode = !registerMode;
+
+    authBox.classList.toggle("register-mode", registerMode);
+
+    authTitle.textContent = registerMode ? "Hisob yarating" : "Xush kelibsiz!";
+    authDesc.textContent = registerMode
+        ? "USTATop platformasiga qo‘shiling."
+        : "Hisobingizga kirib, davom eting.";
+
+    authSubmit.innerHTML = registerMode
+        ? 'Ro‘yxatdan o‘tish <span>→</span>'
+        : 'Hisobga kirish <span>→</span>';
+
+    authSwitchText.textContent = registerMode
+        ? "Hisobingiz bormi?"
+        : "Hisobingiz yo‘qmi?";
+
+    authSwitch.textContent = registerMode ? "Kirish" : "Ro‘yxatdan o‘tish";
+
+    authName.required = registerMode;
+    authMessage.textContent = "";
+});
+
+document.getElementById("togglePassword").addEventListener("click", () => {
+    authPassword.type =
+        authPassword.type === "password" ? "text" : "password";
+});
+
+authForm.addEventListener("submit", e => {
+    e.preventDefault();
+
+    const email = authEmail.value.trim().toLowerCase();
+    const pass = authPassword.value;
+
+    authMessage.className = "";
+
+    if (pass.length < 6) {
+        authMessage.textContent = "Parol kamida 6 ta belgidan iborat bo‘lsin!";
+        authMessage.classList.add("error");
+        return;
+    }
+
+    let users = JSON.parse(localStorage.getItem("ustaUsers") || "[]");
+
+    if (registerMode) {
+        if (users.some(user => user.email === email)) {
+            authMessage.textContent = "Bu email oldin ro‘yxatdan o‘tgan!";
+            authMessage.classList.add("error");
+            return;
+        }
+
+        users.push({
+            name: authName.value.trim(),
+            email,
+            password: pass
+        });
+
+        localStorage.setItem("ustaUsers", JSON.stringify(users));
+
+        authMessage.textContent = "Hisob yaratildi! Endi kiring.";
+
+        registerMode = false;
+        authBox.classList.remove("register-mode");
+        authTitle.textContent = "Xush kelibsiz!";
+        authDesc.textContent = "Hisobingizga kirib, davom eting.";
+        authSubmit.innerHTML = 'Hisobga kirish <span>→</span>';
+        authSwitchText.textContent = "Hisobingiz yo‘qmi?";
+        authSwitch.textContent = "Ro‘yxatdan o‘tish";
+        authName.required = false;
+        authPassword.value = "";
+
+    } else {
+        const user = users.find(u => u.email === email && u.password === pass);
+
+        if (!user) {
+            authMessage.textContent = "Email yoki parol noto‘g‘ri!";
+            authMessage.classList.add("error");
+            return;
+        }
+
+        localStorage.setItem("currentUser", JSON.stringify({
+            name: user.name,
+            email: user.email
+        }));
+
+        authMessage.textContent = "Muvaffaqiyatli kirildi!";
+
+        setTimeout(() => {
+            closeAuth();
+            location.reload();
+        }, 800);
+    }
+});
+
+// Headerdagi kirish tugmasini avtomatik ulash
+document.querySelectorAll("a, button").forEach(btn => {
+    if (
+        btn.id !== "closeAuth" &&
+        btn.id !== "authSwitch" &&
+        btn.id !== "togglePassword" &&
+        /kirish|login|ro.yxatdan o.tish/i.test(btn.textContent.trim())
+    ) {
+        btn.addEventListener("click", e => {
+            e.preventDefault();
+            openAuth();
+        });
+    }
+});
+
+    </script>
+</body>
+</html>

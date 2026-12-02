@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>USTATop — Biz bilan aloqa</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<header class="header">
+    <a href="index.html" class="brand"><span class="brand-icon">U</span><span>USTA<span class="green">TOP</span><small>MASTER YOUR SPACE</small></span></a>
+    <nav class="nav" id="nav">
+        <a href="index.html">Bosh sahifa</a><a href="ustalar.html">Ustalar</a><a href="xizmatlar.html">Xizmatlar</a><a class="active" href="aloqa.html">Aloqa</a>
+    </nav>
+    <div class="header-actions"><a href="login.html" class="login-link">Kirish</a><a href="register.html" class="header-btn">Boshlash ↗</a></div>
+    <button class="menu-toggle" id="menuToggle"><span></span><span></span></button>
+</header>
+
+<main>
+<section class="page-hero">
+    <div class="section-tag">USTATOP / LET'S TALK</div>
+    <h1>BIZ BILAN<br><span>BOG'LANING.</span></h1>
+    <p>Savolingiz bormi yoki hamkorlik qilmoqchimisiz? Bizga yozing.</p>
+    <div class="page-hero-count">YOUR IDEA <span>→</span> OUR TEAM <span>→</span> NEXT STEP</div>
+</section>
+
+<section class="contact-section">
+    <div class="contact-details reveal">
+        <div class="section-tag">ALOQA MA'LUMOTLARI</div>
+        <h2>GAPLASHA<br><span>MIZ.</span></h2>
+        <p>Biz bilan bog'laning. Murojaatingizni ko'rib chiqamiz.</p>
+
+        <div class="contact-detail">
+            <span class="contact-icon">↗</span>
+            <div><small>TELEFON</small><strong>+998 90 000 00 00</strong></div>
+        </div>
+        <div class="contact-detail">
+            <span class="contact-icon">@</span>
+            <div><small>EMAIL</small><strong>info@ustatop.uz</strong></div>
+        </div>
+        <div class="contact-detail">
+            <span class="contact-icon">⌖</span>
+            <div><small>MANZIL</small><strong>O'zbekiston</strong></div>
+        </div>
+
+        <div class="contact-note">ISHONCHLI HAMKORLIK. YAXSHI NATIJA.</div>
+    </div>
+
+    <form class="contact-form reveal" id="contactForm">
+        <div class="section-tag">XABAR YUBORISH</div>
+        <h3>O'Z XABARINGIZNI<br>QOLDIRING<span class="green">.</span></h3>
+
+        <label>ISMINGIZ</label>
+        <input type="text" name="name" placeholder="Ismingizni kiriting" required minlength="2">
+
+        <label>TELEFON RAQAM</label>
+        <input type="tel" name="phone" placeholder="+998 90 123 45 67" required>
+
+        <label>MUROJAAT MAVZUSI</label>
+        <select name="subject" required>
+            <option value="">Mavzuni tanlang</option>
+            <option>Usta xizmatidan foydalanish</option>
+            <option>Platformada usta bo'lish</option>
+            <option>Hamkorlik</option>
+            <option>Boshqa savol</option>
+        </select>
+
+        <label>XABARINGIZ</label>
+        <textarea name="message" rows="5" placeholder="Xabaringizni yozing..." required minlength="5"></textarea>
+
+        <button type="submit" class="form-submit">XABAR YUBORISH <span>↗</span></button>
+        <p class="form-message" id="contactMessage" aria-live="polite"></p>
+    </form>
+</section>
+</main>
+
+<footer class="footer">
+<div class="footer-main"><a href="index.html" class="brand"><span class="brand-icon">U</span><span>USTA<span class="green">TOP</span><small>MASTER YOUR SPACE</small></span></a><p>Har bir ishga o'z ustasi bor.</p></div>
+<div class="footer-bottom"><span>© 2026 USTATop</span><div><a href="index.html">Bosh sahifa</a><a href="ustalar.html">Ustalar</a><a href="xizmatlar.html">Xizmatlar</a></div><span>MADE FOR BETTER LIVING ✳</span></div>
+</footer>
+<script src="js/main.js"></script>
+<script src="js/contact.js"></script>
+</body>
+</html>
